@@ -45,24 +45,36 @@
   </header>
 
   <div class="card chart-box">
-    <svg viewBox="0 0 200 200" role="img" aria-label="Donut chart: dates and gifts $188.84, 79 percent; cell phone bill $50, 21 percent; total $238.84">
+    <svg viewBox="0 0 200 200" role="img" aria-label="Pie chart of $238.84 spent on Juliet: bouquet $78.84, 33 percent; dinner at Othello's $60, 25 percent; cell phone bill $50, 21 percent; Uber for a date $30, 13 percent; Benadryl delivery $20, 8 percent">
       <circle cx="100" cy="100" r="70" fill="none" stroke="#f0e7fb" stroke-width="34"/>
-      <!-- Dates & gifts: 79.1% of $238.84 -->
+      <!-- Bouquet: 33.0% of $238.84 -->
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#7b1fa2" stroke-width="34"
+              stroke-dasharray="145.2 439.8" transform="rotate(-90 100 100)"/>
+      <!-- Dinner at Othello's: 25.1% -->
       <circle cx="100" cy="100" r="70" fill="none" stroke="#b03060" stroke-width="34"
-              stroke-dasharray="347.7 439.8" transform="rotate(-90 100 100)"/>
-      <!-- Cell phone bill: 20.9% of $238.84 -->
+              stroke-dasharray="110.5 439.8" stroke-dashoffset="-145.2" transform="rotate(-90 100 100)"/>
+      <!-- Cell phone bill: 20.9% -->
       <circle cx="100" cy="100" r="70" fill="none" stroke="#c9a227" stroke-width="34"
-              stroke-dasharray="92.1 439.8" stroke-dashoffset="-347.7" transform="rotate(-90 100 100)"/>
+              stroke-dasharray="92.1 439.8" stroke-dashoffset="-255.7" transform="rotate(-90 100 100)"/>
+      <!-- Uber for a date: 12.6% -->
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#26a69a" stroke-width="34"
+              stroke-dasharray="55.3 439.8" stroke-dashoffset="-347.8" transform="rotate(-90 100 100)"/>
+      <!-- Benadryl delivery: 8.4% -->
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#ffa726" stroke-width="34"
+              stroke-dasharray="36.8 439.8" stroke-dashoffset="-403.1" transform="rotate(-90 100 100)"/>
       <text x="100" y="97" text-anchor="middle" font-size="21" font-weight="bold" fill="#5b21b6">$238.84</text>
       <text x="100" y="116" text-anchor="middle" font-size="10.5" fill="#6f6390">total spent</text>
     </svg>
 
     <div class="legend">
-      <div class="legend-row"><span class="dot" style="background:#b03060"></span><span class="name">Dates &amp; gifts</span><span class="amt">$188.84</span><span class="pct">79%</span></div>
+      <div class="legend-row"><span class="dot" style="background:#7b1fa2"></span><span class="name">Purple bouquet</span><span class="amt">$78.84</span><span class="pct">33%</span></div>
+      <div class="legend-row"><span class="dot" style="background:#b03060"></span><span class="name">Dinner at Othello’s</span><span class="amt">$60.00</span><span class="pct">25%</span></div>
       <div class="legend-row"><span class="dot" style="background:#c9a227"></span><span class="name">Cell phone bill</span><span class="amt">$50.00</span><span class="pct">21%</span></div>
+      <div class="legend-row"><span class="dot" style="background:#26a69a"></span><span class="name">Uber for a date</span><span class="amt">$30.00</span><span class="pct">13%</span></div>
+      <div class="legend-row"><span class="dot" style="background:#ffa726"></span><span class="name">Benadryl delivery</span><span class="amt">$20.00</span><span class="pct">8%</span></div>
     </div>
 
-    <p class="plain">In plain terms: out of every dollar Justin has spent on Juliet, <strong>79¢ went to dates &amp; gifts</strong> and <strong>21¢ went to her cell phone bill</strong>.</p>
+    <p class="plain">In plain terms: out of every dollar Justin has spent on Juliet, <strong>33¢ went to the bouquet</strong>, <strong>25¢ to dinner</strong>, <strong>21¢ to her cell phone bill</strong>, <strong>13¢ to an Uber</strong>, and <strong>8¢ to a Benadryl delivery</strong>.</p>
   </div>
 
   <div class="card">
