@@ -2443,7 +2443,7 @@
       "days": [
         {
           "date": "2026-11-30",
-          "label": "Monday, Nov 30 \u2014 Monday route, 11 stops (Marcel Caldwell moved to Mon Dec 28; Grant Gibson moved to Tue Dec 1)",
+          "label": "Monday, Nov 30 \u2014 Monday route, 7 stops done (remaining 4 stops moved to Tue Dec 1; Marcel Caldwell moved to Mon Dec 28)",
           "items": [
             {
               "name": "Michael and Jody Miller",
@@ -2542,11 +2542,46 @@
               "auto_minutes": null,
               "man_minutes": 38,
               "man_auto_minutes": null
+            }
+          ],
+          "crew_size": 2
+        },
+        {
+          "date": "2026-12-01",
+          "label": "Tuesday, Dec 1 \u2014 Special work day, 5 jobs + lights pickup (starts at Ridgewood Village in Moore, working back to Larry Hollingsworth leaf cleanup)",
+          "items": [
+            {
+              "name": "Ridgewood Village Apartments",
+              "address": "101 NE 18th St, Moore",
+              "scope": "Mow \u2014 monthly stop",
+              "status": "scheduled",
+              "start": null,
+              "finish": null,
+              "minutes": null,
+              "auto_start": null,
+              "auto_finish": null,
+              "auto_minutes": null,
+              "man_minutes": null,
+              "man_auto_minutes": null
             },
             {
               "name": "Jerry Johnson",
               "address": "1409 Interurban Way, Edmond",
               "scope": "Mow",
+              "status": "scheduled",
+              "start": null,
+              "finish": null,
+              "minutes": null,
+              "auto_start": null,
+              "auto_finish": null,
+              "auto_minutes": null,
+              "man_minutes": null,
+              "man_auto_minutes": null
+            },
+            {
+              "name": "Christmas Lights Incorporated \u2014 pick up lights",
+              "address": "624 Enterprise Dr Ste 152, Edmond",
+              "scope": "Errand \u2014 pick up lights",
               "status": "scheduled",
               "start": null,
               "finish": null,
@@ -2586,9 +2621,9 @@
               "man_auto_minutes": null
             },
             {
-              "name": "Ridgewood Village Apartments",
-              "address": "101 NE 18th St, Moore",
-              "scope": "Mow \u2014 monthly stop",
+              "name": "Larry Hollingsworth",
+              "address": "1508 Oakhill Ln, Oklahoma City",
+              "scope": "Leaf cleanup \u2014 FRONT YARD ONLY (back yard already raked by his son's family)",
               "status": "scheduled",
               "start": null,
               "finish": null,
@@ -2603,23 +2638,9 @@
           "crew_size": 2
         },
         {
-          "date": "2026-12-01",
-          "label": "Tuesday, Dec 1 \u2014 Special work day, 6 jobs + lights pickup (Larry Hollingsworth leaf cleanup + Friday route #2 makeup stops + Grant Gibson)",
+          "date": "2026-12-02",
+          "label": "Wednesday, Dec 2 \u2014 Work day, 5 jobs (moved from Tue Dec 1)",
           "items": [
-            {
-              "name": "Larry Hollingsworth",
-              "address": "1508 Oakhill Ln, Oklahoma City",
-              "scope": "Leaf cleanup \u2014 FRONT YARD ONLY (back yard already raked by his son's family)",
-              "status": "scheduled",
-              "start": null,
-              "finish": null,
-              "minutes": null,
-              "auto_start": null,
-              "auto_finish": null,
-              "auto_minutes": null,
-              "man_minutes": null,
-              "man_auto_minutes": null
-            },
             {
               "name": "Dotti Ruffell",
               "address": "7408 NW 104th St, Oklahoma City",
@@ -2689,29 +2710,9 @@
               "auto_minutes": null,
               "man_minutes": null,
               "man_auto_minutes": null
-            },
-            {
-              "name": "Christmas Lights Incorporated \u2014 pick up lights",
-              "address": "624 Enterprise Dr Ste 152, Edmond",
-              "scope": "Errand \u2014 pick up lights",
-              "status": "scheduled",
-              "start": null,
-              "finish": null,
-              "minutes": null,
-              "auto_start": null,
-              "auto_finish": null,
-              "auto_minutes": null,
-              "man_minutes": null,
-              "man_auto_minutes": null
             }
           ],
           "crew_size": 2
-        },
-        {
-          "date": "2026-12-02",
-          "label": "Wednesday, Dec 2 \u2014 Off",
-          "items": [],
-          "crew_size": 0
         },
         {
           "date": "2026-12-03",
