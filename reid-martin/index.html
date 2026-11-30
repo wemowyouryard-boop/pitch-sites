@@ -39,12 +39,22 @@
   .lb-hint { color: #9aa892; font-size: 12px; text-align: center; padding: 2px 16px 12px; }
   .lb-close { position: absolute; top: 10px; right: 12px; z-index: 2; background: rgba(255,255,255,.16); color: #fff; border: 0; border-radius: 999px; width: 40px; height: 40px; font-size: 19px; line-height: 1; cursor: pointer; }
 
-  /* Visit history — contained-scroll table, same pattern as the workload pages. */
-  .tbl-scroll { overflow-x: auto; }
+  /* Visit history — searchable database, same pattern as the Donovan Job Database:
+     a search box live-filters the rows; the table scrolls inside its own box
+     (with arrow buttons) if it is ever wider than the screen — the page itself
+     never scrolls sideways. */
+  input[type="search"] { width: 100%; font-size: 16px; padding: 11px 13px; border: 1px solid #c9d1c2; border-radius: 10px; margin: 12px 0 4px; box-sizing: border-box; font-family: inherit; }
+  .tbl-wrap { margin: 10px 0 2px; }
+  .tbl-nav { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 6px; }
+  .tbl-nav[hidden] { display: none; }
+  .tbl-btn { background: #eef3e8; border: 1.5px solid #2e7d32; color: #2e4a22; font-family: inherit; font-size: 14px; line-height: 1; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+  .tbl-btn:active { background: #dcebdc; }
+  .tbl-btn:disabled { opacity: .3; cursor: default; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table.visits { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   table.visits th, table.visits td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e4e9df; white-space: nowrap; }
   table.visits th { color: #5a6653; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-  table.visits tr:last-child td { border-bottom: 0; }
+  table.visits tbody tr:last-child td { border-bottom: 0; }
 </style>
 </head>
 <body>
@@ -111,13 +121,13 @@
 
   <h2>🕒 Visit history</h2>
   <div class="card">
-    <p style="margin:0 0 8px;">Every visit, with the time we arrived and the time we finished — so you can always see exactly when we were there.</p>
-    <div class="tbl-scroll"><table class="visits">
-      <tr><th>Date</th><th>Arrived</th><th>Finished</th></tr>
-      <tr><td>Monday, November 30, 2026</td><td>3:02 PM</td><td>3:33 PM</td></tr>
-      <tr><td>Wednesday, November 18, 2026</td><td>8:43 AM</td><td>9:13 AM</td></tr>
-      <tr><td>Tuesday, November 3, 2026</td><td>1:08 PM</td><td>1:25 PM</td></tr>
-    </table></div>
+    <p style="margin:0;">Every time we've been on your property — when we arrived, when we finished, how long we were there, and what we did. Search any date, month, or word to look back.</p>
+    <input type="search" id="visit-q" placeholder="Search visits — e.g. November, 2026, mow">
+    <p class="small" id="visit-count" style="margin:4px 0 0;"></p>
+    <div class="tbl-wrap"><div class="tbl-nav" hidden><button type="button" class="tbl-btn tbl-prev" aria-label="Scroll table left">&#9664;</button><button type="button" class="tbl-btn tbl-next" aria-label="Scroll table right">&#9654;</button></div><div class="tbl-scroll"><table class="visits">
+      <thead><tr><th>Date</th><th>Start</th><th>Finish</th><th>Time on property</th><th>Work done</th></tr></thead>
+      <tbody id="visit-rows"></tbody>
+    </table></div></div>
   </div>
 
   <h2>📞 Get in touch</h2>
@@ -231,6 +241,65 @@
   view.addEventListener('pointerup', endPointer);
   view.addEventListener('pointercancel', endPointer);
   window.addEventListener('resize', function () { if (lb.classList.contains('open')) render(); });
+})();
+</script>
+<script>
+// Visit history database — same searchable pattern as the Donovan Job Database:
+// type in the search box and the visit rows filter live.
+(function () {
+  var VISITS = [
+    { date: 'Monday, November 30, 2026', start: '3:02 PM', finish: '3:33 PM', duration: '31 minutes', work: 'Mow at 2 inches' },
+    { date: 'Wednesday, November 18, 2026', start: '8:43 AM', finish: '9:13 AM', duration: '30 minutes', work: 'Mow at 2 inches' },
+    { date: 'Tuesday, November 3, 2026', start: '1:08 PM', finish: '1:25 PM', duration: '17 minutes', work: 'Mow at 2 inches' }
+  ];
+  function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function renderVisits() {
+    var q = document.getElementById('visit-q').value.trim().toLowerCase();
+    var out = '', n = 0;
+    VISITS.forEach(function (v) {
+      var hay = (v.date + ' ' + v.start + ' ' + v.finish + ' ' + v.duration + ' ' + v.work).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      n++;
+      out += '<tr><td>' + esc(v.date) + '</td><td>' + esc(v.start) + '</td><td>' + esc(v.finish) + '</td><td>' + esc(v.duration) + '</td><td>' + esc(v.work) + '</td></tr>';
+    });
+    document.getElementById('visit-rows').innerHTML = out || '<tr><td colspan="5">No visits match that search.</td></tr>';
+    document.getElementById('visit-count').textContent = n + ' of ' + VISITS.length + ' visits shown';
+  }
+  document.getElementById('visit-q').addEventListener('input', renderVisits);
+  renderVisits();
+})();
+</script>
+<script>
+// Wide-table helper (same as the Donovan pages): a table wider than the screen
+// scrolls inside its own box — tap the arrows to move it, or swipe inside the
+// table. The page never scrolls sideways.
+(function () {
+  function init(wrap) {
+    var sc = wrap.querySelector('.tbl-scroll');
+    var nav = wrap.querySelector('.tbl-nav');
+    if (!sc || !nav) return;
+    var prev = nav.querySelector('.tbl-prev');
+    var next = nav.querySelector('.tbl-next');
+    function update() {
+      var over = sc.scrollWidth - sc.clientWidth > 2;
+      nav.hidden = !over;
+      if (!over) return;
+      prev.disabled = sc.scrollLeft <= 1;
+      next.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 1;
+    }
+    if (!wrap.__tblReady) {
+      wrap.__tblReady = true;
+      prev.addEventListener('click', function () { sc.scrollBy({ left: -Math.round(sc.clientWidth * 0.75), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { sc.scrollBy({ left: Math.round(sc.clientWidth * 0.75), behavior: 'smooth' }); });
+      sc.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      if (window.MutationObserver) new MutationObserver(update).observe(sc, { childList: true, subtree: true });
+    }
+    update();
+  }
+  function initAll() { document.querySelectorAll('.tbl-wrap').forEach(init); }
+  initAll();
+  window.addEventListener('load', initAll);
 })();
 </script>
 </body>
