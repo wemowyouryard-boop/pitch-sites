@@ -2604,7 +2604,7 @@
         },
         {
           "date": "2026-12-01",
-          "label": "Tuesday, Dec 1 \u2014 Special work day, 6 jobs (Larry Hollingsworth leaf cleanup + Friday route #2 makeup stops + Grant Gibson)",
+          "label": "Tuesday, Dec 1 \u2014 Special work day, 6 jobs + lights pickup (Larry Hollingsworth leaf cleanup + Friday route #2 makeup stops + Grant Gibson)",
           "items": [
             {
               "name": "Larry Hollingsworth",
@@ -2680,6 +2680,20 @@
               "name": "Grant Gibson",
               "address": "5832 Havenshire Ln, Edmond",
               "scope": "Mow \u2014 moved from Mon Nov 30. Gate code 1422",
+              "status": "scheduled",
+              "start": null,
+              "finish": null,
+              "minutes": null,
+              "auto_start": null,
+              "auto_finish": null,
+              "auto_minutes": null,
+              "man_minutes": null,
+              "man_auto_minutes": null
+            },
+            {
+              "name": "Christmas Lights Incorporated \u2014 pick up lights",
+              "address": "624 Enterprise Dr Ste 152, Edmond",
+              "scope": "Errand \u2014 pick up lights",
               "status": "scheduled",
               "start": null,
               "finish": null,
