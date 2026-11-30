@@ -2504,15 +2504,15 @@
       {
        "name": "Reid Martin",
        "address": "2624 NW 58th Pl, Oklahoma City",
-       "scope": "Mow. Service note: mow at 2 inches \u2014 in progress (arrived 3:06 PM per Justin)",
-       "status": "scheduled",
-       "start": "15:06",
-       "finish": null,
-       "minutes": null,
+       "scope": "Mow. Service note: mow at 2 inches",
+       "status": "done",
+       "start": "15:02",
+       "finish": "15:33",
+       "minutes": 31,
        "auto_start": "15:03",
        "auto_finish": null,
        "auto_minutes": null,
-       "man_minutes": null,
+       "man_minutes": 62,
        "man_auto_minutes": null
       },
       {
