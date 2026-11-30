@@ -2524,8 +2524,8 @@
        "finish": "16:19",
        "minutes": 41,
        "auto_start": "15:38",
-       "auto_finish": null,
-       "auto_minutes": null,
+       "auto_finish": "16:18",
+       "auto_minutes": 40,
        "man_minutes": 82,
        "man_auto_minutes": null
       },
