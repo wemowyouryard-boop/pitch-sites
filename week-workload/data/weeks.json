@@ -2639,7 +2639,7 @@
         },
         {
           "date": "2026-12-02",
-          "label": "Wednesday, Dec 2 \u2014 Work day, 5 jobs (moved from Tue Dec 1)",
+          "label": "Wednesday, Dec 2 \u2014 Work day, 6 jobs (moved from Tue Dec 1)",
           "items": [
             {
               "name": "Dotti Ruffell",
@@ -2701,6 +2701,20 @@
               "name": "Grant Gibson",
               "address": "5832 Havenshire Ln, Edmond",
               "scope": "Mow \u2014 moved from Mon Nov 30. Gate code 1422",
+              "status": "scheduled",
+              "start": null,
+              "finish": null,
+              "minutes": null,
+              "auto_start": null,
+              "auto_finish": null,
+              "auto_minutes": null,
+              "man_minutes": null,
+              "man_auto_minutes": null
+            },
+            {
+              "name": "Hal Williams",
+              "address": "6524 NW 115th St, Oklahoma City",
+              "scope": "Hang wreaths \u2014 Christmas",
               "status": "scheduled",
               "start": null,
               "finish": null,
