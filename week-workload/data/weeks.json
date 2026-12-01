@@ -2568,7 +2568,7 @@
               "name": "Jerry Johnson",
               "address": "1409 Interurban Way, Edmond",
               "scope": "Mow",
-              "status": "scheduled",
+              "status": "skipped",
               "start": null,
               "finish": null,
               "minutes": null,
