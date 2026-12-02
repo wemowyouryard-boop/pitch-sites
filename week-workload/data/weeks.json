@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "weeks": [
     {
       "week_start": "2026-10-26",
@@ -2730,28 +2730,7 @@
         },
         {
           "date": "2026-12-03",
-          "label": "Thursday, Dec 3 \u2014 Juan Gonz\u00e1lez website meeting (Andres Auto Service); no route work",
-          "items": [
-            {
-              "name": "Juan Gonz\u00e1lez \u2014 website meeting",
-              "address": "1201 N Council Rd, Oklahoma City",
-              "scope": "Website meeting at Andres Auto Service \u2014 no time set",
-              "status": "note",
-              "start": null,
-              "finish": null,
-              "minutes": null,
-              "auto_start": null,
-              "auto_finish": null,
-              "auto_minutes": null,
-              "man_minutes": null,
-              "man_auto_minutes": null
-            }
-          ],
-          "crew_size": 0
-        },
-        {
-          "date": "2026-12-04",
-          "label": "Friday, Dec 4 \u2014 Friday route #1, 12 stops",
+          "label": "Thursday, Dec 3 \u2014 Friday route #1, 12 stops (Friday routes now run on Thursdays \u2014 permanent) + Juan Gonz\u00e1lez website meeting (Andres Auto Service)",
           "items": [
             {
               "name": "Michael Miller",
@@ -2920,9 +2899,29 @@
               "auto_minutes": null,
               "man_minutes": null,
               "man_auto_minutes": null
+            },
+            {
+              "name": "Juan Gonz\u00e1lez \u2014 website meeting",
+              "address": "1201 N Council Rd, Oklahoma City",
+              "scope": "Website meeting at Andres Auto Service \u2014 no time set",
+              "status": "note",
+              "start": null,
+              "finish": null,
+              "minutes": null,
+              "auto_start": null,
+              "auto_finish": null,
+              "auto_minutes": null,
+              "man_minutes": null,
+              "man_auto_minutes": null
             }
           ],
           "crew_size": 2
+        },
+        {
+          "date": "2026-12-04",
+          "label": "Friday, Dec 4 \u2014 Off (Friday routes now run on Thursdays \u2014 permanent)",
+          "items": [],
+          "crew_size": 0
         },
         {
           "date": "2026-12-05",
