@@ -2677,7 +2677,7 @@
        "start": null,
        "finish": null,
        "minutes": null,
-       "auto_start": null,
+       "auto_start": "15:43",
        "auto_finish": null,
        "auto_minutes": null,
        "man_minutes": null,
