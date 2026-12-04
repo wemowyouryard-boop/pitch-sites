@@ -2751,7 +2751,7 @@
         },
         {
           "date": "2026-12-04",
-          "label": "Friday, Dec 4 — Friday route #1, 11 stops (moved from Thu Dec 3)",
+          "label": "Friday, Dec 4 — Friday route #1, 10 stops (moved from Thu Dec 3; Show Biz moved to Thu Dec 10)",
           "items": [
             {
               "name": "Michael Miller",
@@ -2788,20 +2788,6 @@
               "status": "done",
               "start": null,
               "finish": "14:18",
-              "minutes": null,
-              "auto_start": null,
-              "auto_finish": null,
-              "auto_minutes": null,
-              "man_minutes": null,
-              "man_auto_minutes": null
-            },
-            {
-              "name": "Show Biz",
-              "address": "4427 NW 63rd St, Oklahoma City",
-              "scope": "Mow — every 3 weeks",
-              "status": "scheduled",
-              "start": null,
-              "finish": null,
               "minutes": null,
               "auto_start": null,
               "auto_finish": null,
