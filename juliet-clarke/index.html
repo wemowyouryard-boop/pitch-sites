@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Juliet Clarke — Author of The 5-Minute Smoothie Recipe Book</title>
-<meta name="description" content="Juliet Clarke, author of The 5-Minute Smoothie Recipe Book — 102 easy blends for energy and wellness.">
+<title>Juliet Clarke — Writer &amp; Author</title>
+<meta name="description" content="Juliet Clarke — writer and author. Her home on the web: about Juliet, her photos, and her writing.">
 <style>
   :root{
     --cream:#fdf9f3; --ink:#22301f; --green:#3e6b34; --green-dark:#2c4f25;
@@ -42,27 +42,24 @@
   h2{font-size:2.2rem;text-align:center;color:var(--green-dark);margin:8px 0 14px}
   .sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 40px;font-size:1.08rem}
 
-  .book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
-  .book-cover{max-width:340px;margin:0 auto;transform:rotate(-2deg);box-shadow:0 22px 44px rgba(34,48,31,.28);border-radius:6px;overflow:hidden}
-  .book-info h3{font-size:1.7rem;color:var(--green-dark);margin-bottom:6px}
-  .book-info .tagline{font-size:1.15rem;color:var(--berry);font-style:italic;margin-bottom:14px}
-  .price{font-size:1.6rem;font-weight:bold;color:var(--green-dark);margin:14px 0}
-  .price small{font-size:.95rem;color:var(--muted);font-weight:normal}
-  .inside{list-style:none;margin:18px 0 26px}
-  .inside li{padding:7px 0 7px 30px;position:relative;font-size:1.05rem}
-  .inside li::before{content:"🥤";position:absolute;left:0}
-
   .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
   .about-photo{border-radius:22px;overflow:hidden;box-shadow:0 16px 36px rgba(34,48,31,.16);max-width:360px;margin:0 auto}
   .about-text h2{text-align:left}
   .about-text p{margin-bottom:14px;font-size:1.08rem}
   .about-wrap{background:#fff;border-top:2px solid var(--berry-soft);border-bottom:2px solid var(--berry-soft)}
+  .fact{background:var(--berry-soft);border-radius:12px;padding:14px 18px;margin-top:18px;font-size:1.02rem}
 
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .card{background:var(--card);border:1px solid #eadfcd;border-radius:16px;padding:26px 22px;text-align:center;box-shadow:0 6px 18px rgba(34,48,31,.06)}
-  .card .icon{font-size:2rem;margin-bottom:10px}
   .card h3{color:var(--green-dark);margin-bottom:8px;font-size:1.2rem}
   .card p{color:var(--muted);font-size:.98rem}
+  .card .cap{margin-top:12px;color:var(--ink);font-size:1rem}
+
+  .writing-grid{display:grid;grid-template-columns:.6fr 1.4fr;gap:40px;align-items:center;max-width:820px;margin:0 auto}
+  .writing-cover{max-width:200px;margin:0 auto;transform:rotate(-2deg);box-shadow:0 16px 32px rgba(34,48,31,.25);border-radius:5px;overflow:hidden}
+  .writing-info h3{font-size:1.5rem;color:var(--green-dark);margin-bottom:6px}
+  .writing-info p{margin-bottom:12px;font-size:1.05rem}
+  .writing-info .tagline{color:var(--berry);font-style:italic}
 
   footer{background:var(--green-dark);color:#eef3ea;padding:44px 0 30px;text-align:center}
   footer .brand{color:#fff}
@@ -72,7 +69,7 @@
   .foot-small{font-size:.85rem;color:#b9c8b4;margin-top:18px}
 
   @media (max-width:820px){
-    .hero-grid,.book-grid,.about-grid{grid-template-columns:1fr}
+    .hero-grid,.about-grid,.writing-grid{grid-template-columns:1fr}
     .hero h1{font-size:2.3rem}
     .cards{grid-template-columns:1fr}
     .about-text h2{text-align:center}
@@ -86,10 +83,9 @@
   <div class="wrap nav">
     <a class="brand" href="#top">Juliet <span>Clarke</span></a>
     <nav>
-      <a href="#book">The Book</a>
       <a href="#about">About</a>
       <a href="#gallery">Gallery</a>
-      <a href="#more">More</a>
+      <a href="#writing">Her Writing</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -98,42 +94,16 @@
 <div class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1>Real smoothies.<br><em>Five minutes.</em><br>Every single day.</h1>
-      <p class="lede">Hi, I'm Juliet Clarke — author of <strong>The 5-Minute Smoothie Recipe Book</strong>. Healthy doesn't have to be hard: every blend in my book takes five minutes or less, with ingredients you already know.</p>
-      <a class="btn btn-berry" href="#book">See the book</a>
-      <a class="btn btn-outline" href="#about">Meet Juliet</a>
+      <h1>Juliet Clarke —<br><em>writer, author,</em><br>storyteller.</h1>
+      <p class="lede">Welcome to Juliet's home on the web. This is where she lives online — a little about who she is, her photos, and the things she writes.</p>
+      <a class="btn btn-berry" href="#about">Meet Juliet</a>
+      <a class="btn btn-outline" href="#gallery">See her photos</a>
     </div>
     <div class="hero-photo">
-      <img src="author-lemons.jpg" alt="Juliet Clarke holding a bowl of fresh lemons">
+      <img src="author-seated.jpg" alt="Juliet Clarke seated in a cream armchair, wearing a pink lace top and red heels">
     </div>
   </div>
 </div>
-
-<section id="book">
-  <div class="wrap">
-    <p class="kicker">The Book</p>
-    <h2>The 5-Minute Smoothie Recipe Book</h2>
-    <p class="sub">Juliet's book is the heart of this site — and just the beginning. More books, recipes, and news will live here too.</p>
-    <div class="book-grid">
-      <div class="book-cover">
-        <img src="cover.jpg" alt="Cover of The 5-Minute Smoothie Recipe Book by Juliet Clarke">
-      </div>
-      <div class="book-info">
-        <h3>The 5-Minute Smoothie Recipe Book</h3>
-        <p class="tagline">102 Easy Blends for Energy &amp; Wellness</p>
-        <p>One hundred and two smoothie recipes, each ready in five minutes or less — built for busy mornings, post-workout refuels, and anyone who wants more energy out of their day without a sink full of dishes.</p>
-        <ul class="inside">
-          <li>102 recipes, every one ready in 5 minutes or less</li>
-          <li>Blends for energy, wellness, and everyday nutrition</li>
-          <li>Simple ingredients — no specialty-store runs</li>
-          <li>Perfect for beginners and busy schedules alike</li>
-        </ul>
-        <p class="price">$14.99 <small>· paperback</small></p>
-        <a class="btn btn-berry" href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">Get the book</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="about-wrap">
   <section id="about">
@@ -142,91 +112,63 @@
         <img src="author-blazer.jpg" alt="Juliet Clarke in a red top and black blazer">
       </div>
       <div class="about-text">
-        <p class="kicker" style="text-align:left">About the Author</p>
+        <p class="kicker" style="text-align:left">About</p>
         <h2>Meet Juliet</h2>
-        <p>Juliet Clarke believes good habits should fit real life. Her smoothies started as a way to get more energy and better nutrition into a busy day — five minutes at a time — and turned into a collection of 102 recipes she now shares with readers everywhere.</p>
-        <p>When she isn't blending, Juliet is writing, learning, and working on what's next. This site is her home on the web: her books live here, and so will everything that comes after them.</p>
+        <p>Juliet Clarke is a writer and author. Words are her thing — essays, stories, and books — and she is always working on the next piece.</p>
+        <p>She has a curious mind and a soft spot for history, learning, and long conversations. Her first book is already out in the world (you'll find it under Her Writing below), and there is more on the way.</p>
+        <div class="fact">🍖 One thing to know about Juliet: her favorite meat is <strong>lamb</strong>.</div>
       </div>
     </div>
   </section>
 </div>
 
-<section id="gallery" style="padding-top:0">
+<section id="gallery">
   <div class="wrap">
     <p class="kicker">Gallery</p>
     <h2>Juliet, in pictures</h2>
-    <p class="sub">From the photoshoot for the book — the many sides of its author.</p>
+    <p class="sub">Portraits of Juliet — her signature pink, her pearls, and a bowl of sunshine.</p>
     <div class="cards">
       <div class="card" style="padding:12px">
-        <img src="author-seated.jpg" alt="Juliet Clarke seated in a cream armchair, wearing a pink lace top and red heels" style="border-radius:10px;width:100%">
-        <p style="margin-top:12px">The author, at ease.</p>
+        <img src="author-lemons.jpg" alt="Juliet Clarke holding a glass bowl of lemons" style="border-radius:10px;width:100%">
+        <p class="cap">Fresh lemons, fresh ideas.</p>
       </div>
       <div class="card" style="padding:12px">
         <img src="author-pink-crossed.jpg" alt="Juliet Clarke in a pink lace top, arms crossed, smiling" style="border-radius:10px;width:100%">
-        <p style="margin-top:12px">Her signature pink.</p>
+        <p class="cap">Her signature pink.</p>
       </div>
       <div class="card" style="padding:12px">
         <img src="author2.jpg" alt="Juliet Clarke leaning against a wall in a pink lace top" style="border-radius:10px;width:100%">
-        <p style="margin-top:12px">Ready for what's next.</p>
+        <p class="cap">Ready for what's next.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="philosophy" style="padding-top:0">
-  <div class="wrap">
-    <p class="kicker">The Idea Behind It All</p>
-    <h2>The 5-Minute Philosophy</h2>
-    <p class="sub">Three simple rules guide every recipe Juliet writes — and everything this site will become.</p>
-    <div class="cards">
-      <div class="card">
-        <div class="icon">⏱️</div>
-        <h3>Fast</h3>
-        <p>If it takes longer than five minutes, it doesn't go in. Healthy habits only stick when they're quick.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🍋</div>
-        <h3>Fresh</h3>
-        <p>Real fruit, real vegetables, real ingredients — the kind you can hold in your hands and pronounce.</p>
-      </div>
-      <div class="card">
-        <div class="icon">💛</div>
-        <h3>For everyone</h3>
-        <p>No blenders with rocket science, no specialty stores. If you have five minutes, you have a smoothie.</p>
+<div class="about-wrap">
+  <section id="writing">
+    <div class="wrap">
+      <p class="kicker">Her Writing</p>
+      <h2>From Juliet's desk</h2>
+      <p class="sub">Juliet's writing lives here — starting with her first book.</p>
+      <div class="writing-grid">
+        <div class="writing-cover">
+          <img src="cover.jpg" alt="Cover of The 5-Minute Smoothie Recipe Book by Juliet Clarke">
+        </div>
+        <div class="writing-info">
+          <h3>The 5-Minute Smoothie Recipe Book</h3>
+          <p class="tagline">102 Easy Blends for Energy &amp; Wellness</p>
+          <p>Juliet's first book: 102 smoothie recipes, each ready in five minutes or less. It has its own home on the web — take a look, and keep an eye here for her next projects.</p>
+          <a class="btn btn-berry" href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">Visit the book site</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="more">
-  <div class="wrap">
-    <p class="kicker">What's Next</p>
-    <h2>This site will grow with Juliet</h2>
-    <p class="sub">The book is part one. Here's what's coming to julietclarke.com:</p>
-    <div class="cards">
-      <div class="card">
-        <div class="icon">📚</div>
-        <h3>More books</h3>
-        <p>New titles from Juliet will be announced here first, alongside The 5-Minute Smoothie Recipe Book.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🍓</div>
-        <h3>Fresh recipes</h3>
-        <p>Seasonal blends and reader favorites, shared between books.</p>
-      </div>
-      <div class="card">
-        <div class="icon">💌</div>
-        <h3>News &amp; events</h3>
-        <p>Book news, signings, and where to find Juliet next.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <footer id="contact">
   <div class="wrap">
     <p class="brand">Juliet <span style="color:var(--gold)">Clarke</span></p>
-    <p>Author of <em>The 5-Minute Smoothie Recipe Book</em></p>
+    <p>Writer &amp; author</p>
     <p>Get in touch: <a href="mailto:julietwritesbookss@gmail.com">julietwritesbookss@gmail.com</a></p>
     <p class="foot-small">© 2026 Juliet Clarke · julietclarke.com</p>
   </div>
