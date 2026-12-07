@@ -2909,14 +2909,14 @@
        "name": "Penny Love",
        "address": "304 E Charlotte Ter, Mustang",
        "scope": "Mow",
-       "status": "scheduled",
+       "status": "done",
        "start": "08:39",
-       "finish": null,
-       "minutes": null,
+       "finish": "09:20",
+       "minutes": 41,
        "auto_start": null,
        "auto_finish": null,
        "auto_minutes": null,
-       "man_minutes": null,
+       "man_minutes": 82,
        "man_auto_minutes": null
       },
       {
