@@ -2895,14 +2895,14 @@
        "name": "Mike Just",
        "address": "1047 W Windsor Way, Mustang",
        "scope": "Mow",
-       "status": "scheduled",
+       "status": "done",
        "start": "07:52",
-       "finish": null,
-       "minutes": null,
+       "finish": "08:28",
+       "minutes": 36,
        "auto_start": null,
        "auto_finish": null,
        "auto_minutes": null,
-       "man_minutes": null,
+       "man_minutes": 72,
        "man_auto_minutes": null
       },
       {
