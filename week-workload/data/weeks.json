@@ -2889,7 +2889,7 @@
    "days": [
     {
      "date": "2026-12-07",
-     "label": "Monday, Dec 7 — Makeup route, 16 stops (14 moved from Sat Dec 5 + 2 from Fri Dec 4)",
+     "label": "Monday, Dec 7 — Makeup route, 16 stops (8 done; 8 moved to Tue Dec 8)",
      "items": [
       {
        "name": "Mike Just",
@@ -2996,6 +2996,27 @@
        "status": "done",
        "start": null,
        "finish": "14:40",
+       "minutes": null,
+       "auto_start": null,
+       "auto_finish": null,
+       "auto_minutes": null,
+       "man_minutes": null,
+       "man_auto_minutes": null
+      }
+     ],
+     "crew_size": 2
+    },
+    {
+     "date": "2026-12-08",
+     "label": "Tuesday, Dec 8 — Makeup route, 9 stops (8 moved from Mon Dec 7 + Larry Hollingsworth)",
+     "items": [
+      {
+       "name": "Larry Hollingsworth",
+       "address": "1508 Oakhill Ln, Oklahoma City",
+       "scope": "Leaf cleanup",
+       "status": "pending",
+       "start": null,
+       "finish": null,
        "minutes": null,
        "auto_start": null,
        "auto_finish": null,
@@ -3117,12 +3138,6 @@
       }
      ],
      "crew_size": 2
-    },
-    {
-     "date": "2026-12-08",
-     "label": "Tuesday, Dec 8 — Off",
-     "items": [],
-     "crew_size": 0
     },
     {
      "date": "2026-12-09",
