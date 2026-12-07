@@ -2910,7 +2910,7 @@
        "address": "304 E Charlotte Ter, Mustang",
        "scope": "Mow",
        "status": "scheduled",
-       "start": null,
+       "start": "08:39",
        "finish": null,
        "minutes": null,
        "auto_start": null,
