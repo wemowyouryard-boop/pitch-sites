@@ -3008,12 +3008,26 @@
     },
     {
      "date": "2026-12-08",
-     "label": "Tuesday, Dec 8 — Makeup route, 9 stops (8 moved from Mon Dec 7 + Larry Hollingsworth)",
+     "label": "Tuesday, Dec 8 — Makeup route + Hal Williams light repair, 10 stops",
      "items": [
       {
        "name": "Larry Hollingsworth",
        "address": "1508 Oakhill Ln, Oklahoma City",
        "scope": "Leaf cleanup",
+       "status": "pending",
+       "start": null,
+       "finish": null,
+       "minutes": null,
+       "auto_start": null,
+       "auto_finish": null,
+       "auto_minutes": null,
+       "man_minutes": null,
+       "man_auto_minutes": null
+      },
+      {
+       "name": "Hal Williams",
+       "address": "6524 NW 115th St, Oklahoma City",
+       "scope": "Christmas light repair (hail damage) — several hours, daylight job",
        "status": "pending",
        "start": null,
        "finish": null,
