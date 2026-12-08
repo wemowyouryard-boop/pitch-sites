@@ -3147,7 +3147,7 @@
     },
     {
      "date": "2026-12-10",
-     "label": "Thursday, Dec 10 — Friday route #2 (Thursday), 8 stops",
+     "label": "Thursday, Dec 10 — Friday route #2 (Thursday), 9 stops",
      "items": [
       {
        "name": "Hal Williams",
@@ -3182,6 +3182,20 @@
        "address": "11300 Shady Glen Rd, Oklahoma City",
        "scope": "Mow",
        "status": "scheduled",
+       "start": null,
+       "finish": null,
+       "minutes": null,
+       "auto_start": null,
+       "auto_finish": null,
+       "auto_minutes": null,
+       "man_minutes": null,
+       "man_auto_minutes": null
+      },
+      {
+       "name": "Nicole Wolfe",
+       "address": "12924 Firerock Cir, Oklahoma City",
+       "scope": "Mow — gate code #9547",
+       "status": "pending",
        "start": null,
        "finish": null,
        "minutes": null,
