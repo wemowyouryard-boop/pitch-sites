@@ -3,90 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The 5-Minute Smoothie Recipe Book — Flyer | Juliet Clarke</title>
+<title>Juliet's Book Flyer — 5 Options, Front &amp; Back | The 5-Minute Smoothie Recipe Book</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Georgia, 'Times New Roman', serif; background: #fdf8f3; color: #33302b; }
-  header { text-align: center; padding: 34px 18px 8px; }
-  header h1 { font-size: 1.55rem; color: #5b2a86; letter-spacing: .02em; }
+  header { text-align: center; padding: 34px 18px 4px; }
+  header h1 { font-size: 1.55rem; color: #4b0082; }
   header p { margin-top: 6px; font-size: .98rem; color: #7a7264; font-style: italic; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 10px 16px 44px; }
-  .side-label { text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: .8rem; font-weight: bold; letter-spacing: .22em; text-transform: uppercase; color: #b06ab3; margin: 30px 0 12px; }
-  .flyer { background: #fff; border: 1px solid #eadfce; border-radius: 14px; box-shadow: 0 8px 28px rgba(91,42,134,.13); overflow: hidden; }
-  /* ---------- SIDE 1 ---------- */
-  .s1 { background: linear-gradient(160deg, #fff7ea 0%, #ffe9f3 55%, #f3e8ff 100%); padding: 30px 26px 26px; text-align: center; }
-  .s1 .kicker { font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-weight: bold; letter-spacing: .3em; text-transform: uppercase; color: #c2497d; }
-  .s1 h2 { font-size: 2rem; line-height: 1.15; color: #5b2a86; margin: 12px 0 4px; }
-  .s1 .sub { font-style: italic; color: #7a7264; font-size: 1rem; }
-  .s1 img.cover { width: 62%; max-width: 300px; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.22); margin: 20px auto 6px; display: block; }
-  .s1 .author { font-size: 1.12rem; color: #33302b; margin-top: 10px; }
-  .s1 .author strong { color: #5b2a86; }
-  .s1 .price-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 20px; flex-wrap: wrap; }
-  .s1 .price { font-family: Arial, Helvetica, sans-serif; background: #5b2a86; color: #fff; font-weight: bold; font-size: 1.25rem; padding: 10px 22px; border-radius: 999px; }
-  .s1 .qrbox { text-align: center; }
-  .s1 .qrbox img { width: 92px; height: 92px; background:#fff; padding: 5px; border-radius: 8px; border: 1px solid #eadfce; }
-  .s1 .qrbox span { display: block; font-family: Arial, Helvetica, sans-serif; font-size: .7rem; letter-spacing: .08em; color: #7a7264; margin-top: 5px; text-transform: uppercase; }
-  /* ---------- SIDE 2 ---------- */
-  .s2 { padding: 30px 28px 28px; }
-  .s2 h2 { font-size: 1.5rem; color: #5b2a86; text-align: center; line-height: 1.25; }
-  .s2 .tagline { text-align: center; font-style: italic; color: #c2497d; margin: 8px 0 20px; font-size: 1.02rem; }
-  .s2 h3 { font-family: Arial, Helvetica, sans-serif; font-size: .78rem; font-weight: bold; letter-spacing: .2em; text-transform: uppercase; color: #b06ab3; margin: 20px 0 8px; }
-  .s2 p { font-size: .99rem; line-height: 1.55; color: #4a463e; }
-  .s2 ul { list-style: none; }
-  .s2 ul li { font-size: .99rem; line-height: 1.5; color: #4a463e; padding: 4px 0 4px 26px; position: relative; }
-  .s2 ul li::before { content: "🍋"; position: absolute; left: 0; }
-  .s2 .buy { margin-top: 24px; background: #fdf3e3; border: 1px solid #f0dfba; border-radius: 12px; padding: 18px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; text-align: center; }
-  .s2 .buy img { width: 104px; height: 104px; background:#fff; padding: 5px; border-radius: 8px; border: 1px solid #eadfce; }
-  .s2 .buy .txt { font-size: 1rem; line-height: 1.5; }
-  .s2 .buy .txt strong { color: #5b2a86; font-size: 1.12rem; }
-  .s2 .buy a { color: #c2497d; word-break: break-all; }
-  footer { text-align: center; padding: 6px 16px 38px; font-size: .9rem; color: #7a7264; }
-  footer a { color: #5b2a86; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 8px 16px 40px; }
+  .opt-head { text-align: center; margin: 40px 0 4px; }
+  .opt-head .opt-name { font-family: Arial, Helvetica, sans-serif; font-size: 1.3rem; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; color: #4b0082; }
+  .opt-head .opt-sub { font-style: italic; color: #b06ab3; font-size: 1rem; margin-top: 3px; }
+  .side-label { text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: .78rem; font-weight: bold; letter-spacing: .24em; text-transform: uppercase; color: #a08b62; margin: 18px 0 10px; }
+  img.front { width: 100%; display: block; border-radius: 10px; box-shadow: 0 8px 26px rgba(75,0,130,.18); border: 1px solid #eadfce; }
+  .back { border-radius: 10px; box-shadow: 0 8px 26px rgba(75,0,130,.18); overflow: hidden; border: 1px solid #eadfce; }
+  .back .inner { padding: 26px 26px 24px; }
+  .back h2 { font-size: 1.45rem; line-height: 1.25; text-align: center; }
+  .back h3 { font-family: Arial, Helvetica, sans-serif; font-size: .76rem; font-weight: bold; letter-spacing: .2em; text-transform: uppercase; margin: 18px 0 8px; }
+  .back p { font-size: .97rem; line-height: 1.55; }
+  .back ul { list-style: none; }
+  .back ul li { font-size: .97rem; line-height: 1.45; padding: 3px 0 3px 24px; position: relative; }
+  .back ul li::before { content: "•"; position: absolute; left: 6px; font-weight: bold; }
+  .buy { margin-top: 20px; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; padding: 16px; border-radius: 10px; }
+  .buy img { width: 96px; height: 96px; background: #fff; padding: 5px; border-radius: 8px; }
+  .buy .t { font-size: .98rem; line-height: 1.5; }
+  .buy .t strong { font-size: 1.1rem; }
+  .buy a { word-break: break-all; }
+  /* A — lavender classic */
+  .back-a { background: #f4f0ff; color: #33302b; }
+  .back-a h2 { color: #4b0082; }
+  .back-a h3 { color: #8a6d3b; }
+  .back-a .buy { background: #4b0082; color: #fff; }
+  .back-a .buy a { color: #f3d27a; }
+  /* B — deep purple */
+  .back-b { background: #3d0066; color: #f3eefc; }
+  .back-b h2 { color: #f3d27a; }
+  .back-b h3 { color: #d9b8ff; }
+  .back-b .buy { background: #2c004d; color: #fff; border: 1px solid #c9a227; }
+  .back-b .buy a { color: #f3d27a; }
+  /* C — cream & gold */
+  .back-c { background: #fdf6ec; color: #33302b; border: 3px solid #c9a227; }
+  .back-c h2 { color: #4b0082; }
+  .back-c h3 { color: #8a6d3b; }
+  .back-c .buy { background: #fff; border: 1px solid #c9a227; color: #33302b; }
+  .back-c .buy a { color: #4b0082; }
+  /* D — black & gold */
+  .back-d { background: #17141f; color: #efece6; }
+  .back-d h2 { color: #f3d27a; }
+  .back-d h3 { color: #c9a227; }
+  .back-d .buy { background: #221e2e; color: #fff; border: 1px solid #c9a227; }
+  .back-d .buy a { color: #f3d27a; }
+  /* E — bold purple */
+  .back-e { background: #4b0082; color: #fff; border: 4px solid #c9a227; }
+  .back-e h2 { color: #fff; }
+  .back-e h3 { color: #f3d27a; }
+  .back-e .buy { background: #fff; color: #4b0082; }
+  .back-e .buy a { color: #4b0082; }
+  footer { text-align: center; padding: 10px 16px 38px; font-size: .9rem; color: #7a7264; }
+  footer a { color: #4b0082; }
 </style>
 </head>
 <body>
 <header>
-  <h1>📖 The 5-Minute Smoothie Recipe Book</h1>
-  <p>Juliet's flyer — both sides</p>
+  <h1>📖 Juliet's Book Flyer — 5 Options</h1>
+  <p>Every option shows the front and the back. Pick your favorite!</p>
 </header>
 <div class="wrap">
 
-  <div class="side-label">Side 1 — Front</div>
-  <div class="flyer s1">
-    <div class="kicker">Fresh · Fast · Delicious</div>
-    <h2>The 5-Minute<br>Smoothie Recipe Book</h2>
-    <div class="sub">Healthy smoothies in five minutes flat</div>
-    <img class="cover" src="cover.jpg" alt="The 5-Minute Smoothie Recipe Book cover">
-    <div class="author">by <strong>Juliet Clarke</strong></div>
-    <div class="price-row">
-      <div class="price">Only $14.99</div>
-      <div class="qrbox"><img src="qr.png" alt="QR code to the book site"><span>Scan to order</span></div>
-    </div>
-  </div>
-
-  <div class="side-label">Side 2 — Back</div>
-  <div class="flyer s2">
-    <h2>Healthy never tasted this easy</h2>
-    <div class="tagline">Real smoothies, real ingredients, five minutes.</div>
-
+  <!-- OPTION A -->
+  <div class="opt-head"><div class="opt-name">Option A</div><div class="opt-sub">The Cover — classic purple &amp; lavender</div></div>
+  <div class="side-label">Front</div>
+  <img class="front" src="front-a.png" alt="Option A front — The Cover">
+  <div class="side-label">Back</div>
+  <div class="back back-a"><div class="inner">
+    <h2>Healthy in five minutes flat</h2>
     <h3>Inside the book</h3>
     <ul>
-      <li>Quick 5-minute recipes for busy mornings</li>
-      <li>Fresh fruit &amp; green smoothies the whole family loves</li>
-      <li>Simple ingredients you already have at home</li>
-      <li>Feel-good blends for energy, glow, and a fresh start</li>
+      <li>102 easy blends</li>
+      <li>Ready in 5 minutes</li>
+      <li>Real ingredients</li>
+      <li>No fancy gear</li>
+      <li>Energy &amp; everyday wellness</li>
     </ul>
+    <h3>About Juliet</h3>
+    <p>Juliet Clarke believes healthy living should be simple and joyful. Her five-minute smoothies turned her own kitchen routine into the best part of her day — and this book shares every favorite recipe with you.</p>
+    <div class="buy"><img src="qr.png" alt="QR code to the book site"><div class="t"><strong>Scan to get your copy — $14.99</strong><br><a href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">The book site</a></div></div>
+  </div></div>
 
+  <!-- OPTION B -->
+  <div class="opt-head"><div class="opt-name">Option B</div><div class="opt-sub">Meet Juliet — deep purple &amp; gold</div></div>
+  <div class="side-label">Front</div>
+  <img class="front" src="front-b.png" alt="Option B front — Meet Juliet">
+  <div class="side-label">Back</div>
+  <div class="back back-b"><div class="inner">
+    <h2>A note from Juliet</h2>
+    <h3>Why I wrote this book</h3>
+    <p>"I wanted smoothies that were fast, fresh, and actually delicious — no long ingredient lists, no fancy equipment. Every recipe in this book is one I make in my own kitchen, ready in five minutes."</p>
+    <h3>Inside the book</h3>
+    <ul>
+      <li>102 easy blends for energy &amp; everyday wellness</li>
+      <li>Ready in 5 minutes, every time</li>
+      <li>Real ingredients you already have</li>
+    </ul>
+    <div class="buy"><img src="qr.png" alt="QR code to the book site"><div class="t"><strong>Scan to get your copy — $14.99</strong><br><a href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">The book site</a></div></div>
+  </div></div>
+
+  <!-- OPTION C -->
+  <div class="opt-head"><div class="opt-name">Option C</div><div class="opt-sub">Fresh Lemons — cream &amp; gold</div></div>
+  <div class="side-label">Front</div>
+  <img class="front" src="front-c.png" alt="Option C front — Fresh Lemons">
+  <div class="side-label">Back</div>
+  <div class="back back-c"><div class="inner">
+    <h2>Fresh. Fast. Delicious.</h2>
+    <h3>Inside the book</h3>
+    <ul>
+      <li>102 easy blends for energy &amp; everyday wellness</li>
+      <li>Ready in 5 minutes, every time</li>
+      <li>Real ingredients, no fancy gear</li>
+      <li>Fresh fruit &amp; green smoothies the whole family loves</li>
+    </ul>
+    <h3>About Juliet</h3>
+    <p>Juliet Clarke keeps healthy living simple and joyful — five minutes, a blender, and ingredients you already have at home.</p>
+    <div class="buy"><img src="qr.png" alt="QR code to the book site"><div class="t"><strong>Scan to get your copy — $14.99</strong><br>by Juliet Clarke · <a href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">The book site</a></div></div>
+  </div></div>
+
+  <!-- OPTION D -->
+  <div class="opt-head"><div class="opt-name">Option D</div><div class="opt-sub">The Author — black &amp; gold</div></div>
+  <div class="side-label">Front</div>
+  <img class="front" src="front-d.png" alt="Option D front — The Author">
+  <div class="side-label">Back</div>
+  <div class="back back-d"><div class="inner">
+    <h2>From the author's kitchen to yours</h2>
+    <h3>Inside the book</h3>
+    <ul>
+      <li>102 easy blends for energy &amp; everyday wellness</li>
+      <li>Ready in 5 minutes</li>
+      <li>Real ingredients, no fancy gear</li>
+    </ul>
     <h3>About the author</h3>
-    <p>Juliet Clarke believes healthy living should be simple and joyful. Her five-minute smoothies turned her own kitchen routine into something she looks forward to every day — and this book shares every one of her favorite recipes with you.</p>
+    <p>Juliet Clarke is the author of The 5-Minute Smoothie Recipe Book. She believes the healthiest habits are the simple ones — and that a great smoothie should never take longer than five minutes.</p>
+    <div class="buy"><img src="qr.png" alt="QR code to the book site"><div class="t"><strong>Scan to order — $14.99</strong><br><a href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">The book site</a></div></div>
+  </div></div>
 
-    <div class="buy">
-      <img src="qr.png" alt="QR code to the book site">
-      <div class="txt"><strong>Get your copy — $14.99</strong><br>
-      Scan the code or visit<br>
-      <a href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">the book site</a></div>
-    </div>
-  </div>
+  <!-- OPTION E -->
+  <div class="opt-head"><div class="opt-name">Option E</div><div class="opt-sub">Bold Purple — big &amp; bright</div></div>
+  <div class="side-label">Front</div>
+  <img class="front" src="front-e.png" alt="Option E front — Bold Purple">
+  <div class="side-label">Back</div>
+  <div class="back back-e"><div class="inner">
+    <h2>102 easy blends. 5 minutes each.</h2>
+    <h3>Inside the book</h3>
+    <ul>
+      <li>Energy &amp; everyday wellness</li>
+      <li>Real ingredients</li>
+      <li>No fancy gear</li>
+      <li>Ready in 5 minutes, every time</li>
+    </ul>
+    <h3>About Juliet</h3>
+    <p>Juliet Clarke wrote the smoothie book she always wanted: fast, fresh, and full of flavor — by Juliet Clarke, for your kitchen.</p>
+    <div class="buy"><img src="qr.png" alt="QR code to the book site"><div class="t"><strong>Scan to get your copy</strong><br>Only $14.99 · <a href="https://wemowyouryard-boop.github.io/pitch-sites/5-minute-smoothie-book/">The book site</a></div></div>
+  </div></div>
 
 </div>
 <footer>
