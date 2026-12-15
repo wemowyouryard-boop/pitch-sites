@@ -269,21 +269,25 @@
     </div>
 
     <script>
+      // Route order starts at Steven Melville and runs onward from there.
+      // Each stop's "n" is a stable ID used for saved check-offs, so it
+      // stays with its yard no matter where the stop sits in the order;
+      // the number shown on each card is its position in this list.
       var STOPS = [
         { n:1,  name:"Steven Melville",                 street:"2533 NW 49th St",        city:"Oklahoma City, OK 73112", lat:"35.52093", lng:"-97.55837", note:"" },
-        { n:2,  name:"Marcel Caldwell",                 street:"8213 NW 160th Terrace",  city:"Edmond, OK 73013",        lat:"35.63313", lng:"-97.65995", note:"Rolled from Monday" },
-        { n:3,  name:"Michael and Jody Miller",         street:"16245 Marigold Ave",     city:"Edmond, OK 73013",        lat:"35.63543", lng:"-97.59726", note:"Rolled from Monday" },
-        { n:4,  name:"Grant Gibson",                    street:"5832 Havenshire Ln",     city:"Edmond, OK 73034",        lat:"35.68374", lng:"-97.40503", note:"Rolled from Monday" },
-        { n:5,  name:"Nicole Wolfe",                    street:"12924 Firerock Cir",     city:"Oklahoma City, OK 73142", lat:"35.6014",  lng:"-97.67216", note:"Gate code #9547" },
-        { n:6,  name:"Hilaire Johnson",                 street:"5305 NW 116th St",       city:"Oklahoma City, OK 73162", lat:"35.588",   lng:"-97.61381", note:"" },
-        { n:7,  name:"Robert Windsor",                  street:"11300 Shady Glen Rd",    city:"Oklahoma City, OK 73162", lat:"35.58546", lng:"-97.62356", note:"" },
-        { n:8,  name:"Dotti Ruffell",                   street:"7408 NW 104th St",       city:"Oklahoma City, OK 73120", lat:"35.57674", lng:"-97.64443", note:"" },
-        { n:9,  name:"Adam",                            street:"12101 Camelot Pl",       city:"Oklahoma City, OK 73120", lat:"35.59228", lng:"-97.56499", note:"" },
+        { n:14, name:"Rudy Lang",                       street:"2513 NW 58th Place",     city:"Oklahoma City, OK 73112", lat:"35.53183", lng:"-97.55743", note:"Rolled from Monday" },
+        { n:13, name:"Reid Martin",                     street:"2624 NW 58th Place",     city:"Oklahoma City, OK 73112", lat:"35.53135", lng:"-97.56044", note:"Mow at 2 inches · Rolled from Monday" },
         { n:10, name:"Felicia Richardson and Mike Jung",street:"2024 Plymouth Ln",       city:"The Village, OK 73120",   lat:"35.57806", lng:"-97.54878", note:"Front yard: go more East" },
         { n:11, name:"Ryan LaBar",                      street:"10741 Whitehaven Rd",    city:"The Village, OK 73120",   lat:"35.5779",  lng:"-97.55925", note:"" },
         { n:12, name:"Hilaire Johnson",                 street:"10308 N May Ave",        city:"The Village, OK 73120",   lat:"35.57504", lng:"-97.56688", note:"" },
-        { n:13, name:"Reid Martin",                     street:"2624 NW 58th Place",     city:"Oklahoma City, OK 73112", lat:"35.53135", lng:"-97.56044", note:"Mow at 2 inches · Rolled from Monday" },
-        { n:14, name:"Rudy Lang",                       street:"2513 NW 58th Place",     city:"Oklahoma City, OK 73112", lat:"35.53183", lng:"-97.55743", note:"Rolled from Monday" }
+        { n:9,  name:"Adam",                            street:"12101 Camelot Pl",       city:"Oklahoma City, OK 73120", lat:"35.59228", lng:"-97.56499", note:"" },
+        { n:6,  name:"Hilaire Johnson",                 street:"5305 NW 116th St",       city:"Oklahoma City, OK 73162", lat:"35.588",   lng:"-97.61381", note:"" },
+        { n:7,  name:"Robert Windsor",                  street:"11300 Shady Glen Rd",    city:"Oklahoma City, OK 73162", lat:"35.58546", lng:"-97.62356", note:"" },
+        { n:8,  name:"Dotti Ruffell",                   street:"7408 NW 104th St",       city:"Oklahoma City, OK 73120", lat:"35.57674", lng:"-97.64443", note:"" },
+        { n:5,  name:"Nicole Wolfe",                    street:"12924 Firerock Cir",     city:"Oklahoma City, OK 73142", lat:"35.6014",  lng:"-97.67216", note:"Gate code #9547" },
+        { n:2,  name:"Marcel Caldwell",                 street:"8213 NW 160th Terrace",  city:"Edmond, OK 73013",        lat:"35.63313", lng:"-97.65995", note:"Rolled from Monday" },
+        { n:3,  name:"Michael and Jody Miller",         street:"16245 Marigold Ave",     city:"Edmond, OK 73013",        lat:"35.63543", lng:"-97.59726", note:"Rolled from Monday" },
+        { n:4,  name:"Grant Gibson",                    street:"5832 Havenshire Ln",     city:"Edmond, OK 73034",        lat:"35.68374", lng:"-97.40503", note:"Rolled from Monday" }
       ];
 
       var STORAGE_KEY = "giving-tree-route-2026-12-15-done";
@@ -306,7 +310,7 @@
       var listEl = document.getElementById("stopList");
       var cards = {};
 
-      STOPS.forEach(function (stop) {
+      STOPS.forEach(function (stop, idx) {
         var card = document.createElement("section");
         card.className = "card";
         card.id = "stop-" + stop.n;
@@ -314,7 +318,7 @@
         card.innerHTML =
           '<div class="next-tag">Up next</div>' +
           '<div class="card-top">' +
-            '<div class="num">' + stop.n + "</div>" +
+            '<div class="num">' + (idx + 1) + "</div>" +
             '<div class="who">' +
               '<p class="name">' + esc(stop.name) + "</p>" +
               '<div class="addr"><span class="street">' + esc(stop.street) + '</span><br><span class="city">' + esc(stop.city) + "</span></div>" +
