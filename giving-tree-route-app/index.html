@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#14532d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="GT Route" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314532d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314532d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E" />
+    <title>Giving Tree — Tuesday Route</title>
+    <style>
+      :root{
+        --green-900:#14532d;
+        --green-800:#166534;
+        --green-700:#15803d;
+        --green-600:#16a34a;
+        --green-50:#f0fdf4;
+        --green-100:#dcfce7;
+        --bg:#f4f6f4;
+        --card:#ffffff;
+        --ink:#17211a;
+        --muted:#5b6b5f;
+        --line:#dfe7e0;
+        --note-bg:#fef9e7;
+        --note-ink:#7a5b12;
+        --note-line:#ead9a0;
+        --shadow:0 1px 3px rgba(20,60,35,.10),0 4px 14px rgba(20,60,35,.06);
+        --bottom-bar-h:76px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0e1510;
+          --card:#182219;
+          --ink:#eef5ef;
+          --muted:#a7b8ab;
+          --line:#2a3a2e;
+          --note-bg:#2c2510;
+          --note-ink:#f0d488;
+          --note-line:#57481c;
+          --green-50:#12291a;
+          --green-100:#1c3a26;
+          --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        background:var(--bg);
+        color:var(--ink);
+        padding-bottom:calc(var(--bottom-bar-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 16px);
+      }
+      button,[role="button"],a.btn{min-height:44px}
+
+      /* ---------- Header ---------- */
+      header{
+        position:sticky;top:0;z-index:20;
+        background:var(--green-900);
+        color:#fff;
+        padding:14px 16px 14px;
+        padding-top:calc(14px + env(safe-area-inset-top,0px));
+        box-shadow:0 2px 10px rgba(0,0,0,.25);
+      }
+      .brand{display:flex;align-items:center;gap:10px}
+      .mark{
+        width:38px;height:38px;flex:0 0 38px;border-radius:10px;
+        background:rgba(255,255,255,.14);
+        border:1.5px solid rgba(255,255,255,.45);
+        display:flex;align-items:center;justify-content:center;
+        font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;line-height:1;
+      }
+      h1{font-size:19px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.1px}
+      .sub{font-size:13px;opacity:.85;margin-top:2px}
+      .progress-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+      .progress-track{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+      .progress-fill{height:100%;width:0%;background:#4ade80;border-radius:99px;transition:width .35s ease}
+      .progress-count{font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+      .full-route{
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        width:100%;margin-top:12px;
+        background:#fff;color:var(--green-900);
+        border:none;border-radius:12px;
+        font-size:15px;font-weight:700;
+        padding:12px 14px;cursor:pointer;text-decoration:none;
+        min-height:48px;
+      }
+      .full-route:active{transform:scale(.99)}
+      .full-route.disabled{opacity:.45;pointer-events:none}
+      .full-route svg{flex:0 0 auto}
+
+      /* ---------- Main ---------- */
+      main{max-width:640px;margin:0 auto;padding:14px 12px 8px}
+      .day-meta{
+        display:flex;flex-wrap:wrap;gap:6px 14px;
+        font-size:13px;color:var(--muted);margin:2px 4px 12px;
+      }
+      .day-meta b{color:var(--ink)}
+
+      .card{
+        background:var(--card);
+        border:1px solid var(--line);
+        border-radius:16px;
+        box-shadow:var(--shadow);
+        padding:14px 14px 12px;
+        margin-bottom:12px;
+        transition:background .25s ease,border-color .25s ease;
+      }
+      .card-top{display:flex;gap:12px;align-items:flex-start}
+      .num{
+        flex:0 0 34px;width:34px;height:34px;border-radius:50%;
+        background:var(--green-900);color:#fff;
+        display:flex;align-items:center;justify-content:center;
+        font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;
+        margin-top:2px;
+      }
+      .card.done .num{background:var(--green-600)}
+      .who{flex:1;min-width:0}
+      .name{font-size:18px;font-weight:700;line-height:1.25;margin:0;overflow-wrap:break-word}
+      .addr{margin-top:3px;line-height:1.35}
+      .addr .street{font-size:15px}
+      .addr .city{font-size:13px;color:var(--muted)}
+      .coords{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
+      .note{
+        margin-top:9px;
+        background:var(--note-bg);color:var(--note-ink);
+        border:1px solid var(--note-line);
+        border-radius:9px;padding:7px 10px;
+        font-size:13.5px;font-weight:600;line-height:1.35;
+      }
+      .actions{display:flex;gap:9px;margin-top:12px}
+      .nav-btn{
+        flex:1.6;
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        background:var(--green-700);color:#fff;
+        border:none;border-radius:12px;
+        font-size:16px;font-weight:800;letter-spacing:.4px;
+        padding:13px 10px;cursor:pointer;text-decoration:none;
+        min-height:52px;
+      }
+      .nav-btn:active{background:var(--green-800)}
+      .done-btn{
+        flex:1;
+        display:flex;align-items:center;justify-content:center;gap:7px;
+        background:var(--card);color:var(--green-800);
+        border:2px solid var(--green-700);border-radius:12px;
+        font-size:15px;font-weight:700;
+        padding:12px 8px;cursor:pointer;
+        min-height:52px;
+      }
+      @media (prefers-color-scheme: dark){ .done-btn{color:#86efac} }
+      .done-btn:active{background:var(--green-100)}
+
+      .card.done{background:var(--green-50);border-color:var(--green-600)}
+      .card.done .name{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+      .card.done .addr{opacity:.6}
+      .card.done .nav-btn{background:var(--green-600);opacity:.55}
+      .card.done .done-btn{background:var(--green-700);color:#fff;border-color:var(--green-700)}
+
+      .card.next-up{border-color:var(--green-600);border-width:2px}
+      .next-tag{
+        display:none;
+        font-size:11px;font-weight:800;letter-spacing:.8px;
+        color:var(--green-700);text-transform:uppercase;margin-bottom:6px;
+      }
+      @media (prefers-color-scheme: dark){ .next-tag{color:#86efac} }
+      .card.next-up .next-tag{display:block}
+
+      .all-done{
+        display:none;text-align:center;
+        background:var(--green-900);color:#fff;
+        border-radius:16px;padding:22px 16px;margin-bottom:12px;
+      }
+      .all-done.show{display:block}
+      .all-done .big{font-size:20px;font-weight:800;margin:0 0 4px}
+      .all-done p{margin:0;font-size:14px;opacity:.9}
+
+      footer{max-width:640px;margin:0 auto;padding:6px 16px 10px;color:var(--muted);font-size:12.5px;line-height:1.55}
+      footer .reset{
+        background:none;border:none;color:var(--muted);text-decoration:underline;
+        font-size:12.5px;padding:8px 4px;cursor:pointer;min-height:36px;
+      }
+
+      /* ---------- Sticky bottom bar ---------- */
+      .bottom-bar{
+        position:fixed;left:0;right:0;bottom:0;z-index:30;
+        background:var(--green-900);color:#fff;
+        box-shadow:0 -3px 14px rgba(0,0,0,.28);
+        padding:10px 12px;
+        padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      }
+      .bottom-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:56px}
+      .next-info{flex:1;min-width:0}
+      .next-label{font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;opacity:.8}
+      .next-name{font-size:16.5px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .next-addr{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .bottom-nav{
+        flex:0 0 auto;
+        display:flex;align-items:center;gap:7px;
+        background:#fff;color:var(--green-900);
+        border:none;border-radius:11px;
+        font-size:15px;font-weight:800;
+        padding:12px 16px;cursor:pointer;text-decoration:none;
+        min-height:48px;
+      }
+      .bottom-nav.disabled{opacity:.45;pointer-events:none}
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">G</div>
+        <div>
+          <h1>Giving Tree — Tuesday Route</h1>
+          <div class="sub">Tuesday, December 15, 2026 · Giving Tree Lawn Care</div>
+        </div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-track" role="progressbar" aria-label="Route progress" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-count" id="progressCount">0 of 14 done</div>
+      </div>
+      <a class="full-route" id="fullRouteBtn" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor"/></svg>
+        <span id="fullRouteLabel">Full route in Google Maps</span>
+      </a>
+    </header>
+
+    <main>
+      <div class="day-meta">
+        <span><b>14 stops</b></span>
+        <span>First yard <b>7:30 AM</b></span>
+        <span>~30 min per yard</span>
+        <span>Starts at <b>Steven Melville</b></span>
+      </div>
+
+      <div class="all-done" id="allDone">
+        <p class="big">Route complete</p>
+        <p>All 14 stops are checked off. Nice work, Justin.</p>
+      </div>
+
+      <div id="stopList"></div>
+    </main>
+
+    <footer>
+      <p>Tap <b>Navigate</b> on any stop and Google Maps opens directions from wherever you are to that yard. The <b>Full route</b> button at the top loads every stop you haven't finished yet as one trip. Check-offs are saved on this phone, so they stay put if you close and reopen the page.</p>
+      <p>To keep this on your phone: open it in your browser, tap Share (or the ⋮ menu), then <b>Add to Home Screen</b>.</p>
+      <button class="reset" id="resetBtn" type="button">Reset the day — clear all check-offs</button>
+    </footer>
+
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <div class="next-info">
+          <div class="next-label">Next stop</div>
+          <div class="next-name" id="nextName">—</div>
+          <div class="next-addr" id="nextAddr"></div>
+        </div>
+        <a class="bottom-nav" id="nextNavBtn" href="#" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 19 21l-7-4-7 4 7-19Z" fill="currentColor"/></svg>
+          Navigate
+        </a>
+      </div>
+    </div>
+
+    <script>
+      var STOPS = [
+        { n:1,  name:"Steven Melville",                 street:"2533 NW 49th St",        city:"Oklahoma City, OK 73112", lat:"35.52093", lng:"-97.55837", note:"" },
+        { n:2,  name:"Marcel Caldwell",                 street:"8213 NW 160th Terrace",  city:"Edmond, OK 73013",        lat:"35.63313", lng:"-97.65995", note:"Rolled from Monday" },
+        { n:3,  name:"Michael and Jody Miller",         street:"16245 Marigold Ave",     city:"Edmond, OK 73013",        lat:"35.63543", lng:"-97.59726", note:"Rolled from Monday" },
+        { n:4,  name:"Grant Gibson",                    street:"5832 Havenshire Ln",     city:"Edmond, OK 73034",        lat:"35.68374", lng:"-97.40503", note:"Rolled from Monday" },
+        { n:5,  name:"Nicole Wolfe",                    street:"12924 Firerock Cir",     city:"Oklahoma City, OK 73142", lat:"35.6014",  lng:"-97.67216", note:"Gate code #9547" },
+        { n:6,  name:"Hilaire Johnson",                 street:"5305 NW 116th St",       city:"Oklahoma City, OK 73162", lat:"35.588",   lng:"-97.61381", note:"" },
+        { n:7,  name:"Robert Windsor",                  street:"11300 Shady Glen Rd",    city:"Oklahoma City, OK 73162", lat:"35.58546", lng:"-97.62356", note:"" },
+        { n:8,  name:"Dotti Ruffell",                   street:"7408 NW 104th St",       city:"Oklahoma City, OK 73120", lat:"35.57674", lng:"-97.64443", note:"" },
+        { n:9,  name:"Adam",                            street:"12101 Camelot Pl",       city:"Oklahoma City, OK 73120", lat:"35.59228", lng:"-97.56499", note:"" },
+        { n:10, name:"Felicia Richardson and Mike Jung",street:"2024 Plymouth Ln",       city:"The Village, OK 73120",   lat:"35.57806", lng:"-97.54878", note:"Front yard: go more East" },
+        { n:11, name:"Ryan LaBar",                      street:"10741 Whitehaven Rd",    city:"The Village, OK 73120",   lat:"35.5779",  lng:"-97.55925", note:"" },
+        { n:12, name:"Hilaire Johnson",                 street:"10308 N May Ave",        city:"The Village, OK 73120",   lat:"35.57504", lng:"-97.56688", note:"" },
+        { n:13, name:"Reid Martin",                     street:"2624 NW 58th Place",     city:"Oklahoma City, OK 73112", lat:"35.53135", lng:"-97.56044", note:"Mow at 2 inches · Rolled from Monday" },
+        { n:14, name:"Rudy Lang",                       street:"2513 NW 58th Place",     city:"Oklahoma City, OK 73112", lat:"35.53183", lng:"-97.55743", note:"Rolled from Monday" }
+      ];
+
+      var STORAGE_KEY = "giving-tree-route-2026-12-15-done";
+      var done = {};
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) { done = JSON.parse(saved) || {}; }
+      } catch (e) { done = {}; }
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(done)); } catch (e) {}
+      }
+      function navUrl(stop) {
+        return "https://www.google.com/maps/dir/?api=1&destination=" + stop.lat + "," + stop.lng;
+      }
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      var listEl = document.getElementById("stopList");
+      var cards = {};
+
+      STOPS.forEach(function (stop) {
+        var card = document.createElement("section");
+        card.className = "card";
+        card.id = "stop-" + stop.n;
+        var noteHtml = stop.note ? '<div class="note">' + esc(stop.note) + "</div>" : "";
+        card.innerHTML =
+          '<div class="next-tag">Up next</div>' +
+          '<div class="card-top">' +
+            '<div class="num">' + stop.n + "</div>" +
+            '<div class="who">' +
+              '<p class="name">' + esc(stop.name) + "</p>" +
+              '<div class="addr"><span class="street">' + esc(stop.street) + '</span><br><span class="city">' + esc(stop.city) + "</span></div>" +
+            "</div>" +
+          "</div>" +
+          noteHtml +
+          '<div class="actions">' +
+            '<a class="nav-btn" href="' + navUrl(stop) + '" target="_blank" rel="noopener">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 19 21l-7-4-7 4 7-19Z" fill="currentColor"/></svg>' +
+              "NAVIGATE</a>" +
+            '<button class="done-btn" type="button" data-n="' + stop.n + '"></button>' +
+          "</div>";
+        listEl.appendChild(card);
+        cards[stop.n] = card;
+      });
+
+      var progressCount = document.getElementById("progressCount");
+      var progressFill = document.getElementById("progressFill");
+      var progressTrack = document.getElementById("progressTrack");
+      var fullRouteBtn = document.getElementById("fullRouteBtn");
+      var fullRouteLabel = document.getElementById("fullRouteLabel");
+      var nextName = document.getElementById("nextName");
+      var nextAddr = document.getElementById("nextAddr");
+      var nextNavBtn = document.getElementById("nextNavBtn");
+      var allDone = document.getElementById("allDone");
+
+      var checkSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function render() {
+        var doneCount = 0;
+        var remaining = [];
+        STOPS.forEach(function (stop) {
+          var isDone = !!done[stop.n];
+          if (isDone) { doneCount++; } else { remaining.push(stop); }
+          var card = cards[stop.n];
+          card.classList.toggle("done", isDone);
+          card.classList.remove("next-up");
+          var btn = card.querySelector(".done-btn");
+          btn.innerHTML = isDone ? (checkSvg + " Done") : "Mark done";
+          btn.setAttribute("aria-pressed", isDone ? "true" : "false");
+        });
+
+        progressCount.textContent = doneCount + " of " + STOPS.length + " done";
+        progressFill.style.width = (doneCount / STOPS.length * 100) + "%";
+        progressTrack.setAttribute("aria-valuenow", doneCount);
+
+        // Full-route link: every remaining stop, in order.
+        if (remaining.length === 0) {
+          fullRouteBtn.classList.add("disabled");
+          fullRouteBtn.removeAttribute("href");
+          fullRouteLabel.textContent = "Full route — all stops done";
+        } else {
+          fullRouteBtn.classList.remove("disabled");
+          var last = remaining[remaining.length - 1];
+          var url = "https://www.google.com/maps/dir/?api=1&destination=" + last.lat + "," + last.lng;
+          if (remaining.length > 1) {
+            var wps = remaining.slice(0, -1).map(function (s) { return s.lat + "," + s.lng; });
+            url += "&waypoints=" + wps.join("|");
+          }
+          fullRouteBtn.setAttribute("href", url);
+          fullRouteLabel.textContent = remaining.length === STOPS.length
+            ? "Full route in Google Maps (all 14 stops)"
+            : "Full route in Google Maps (" + remaining.length + " stops left)";
+        }
+
+        // Bottom bar: first not-done stop.
+        if (remaining.length === 0) {
+          nextName.textContent = "Route complete";
+          nextAddr.textContent = "All 14 stops done";
+          nextNavBtn.classList.add("disabled");
+          nextNavBtn.removeAttribute("href");
+          allDone.classList.add("show");
+        } else {
+          var nxt = remaining[0];
+          nextName.textContent = nxt.name;
+          nextAddr.textContent = nxt.street + " · " + nxt.city;
+          nextNavBtn.classList.remove("disabled");
+          nextNavBtn.setAttribute("href", navUrl(nxt));
+          cards[nxt.n].classList.add("next-up");
+          allDone.classList.remove("show");
+        }
+      }
+
+      listEl.addEventListener("click", function (ev) {
+        var btn = ev.target.closest(".done-btn");
+        if (!btn) { return; }
+        var n = btn.getAttribute("data-n");
+        if (done[n]) { delete done[n]; } else { done[n] = true; }
+        save();
+        render();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        done = {};
+        save();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      render();
+    </script>
+  </body>
+</html>
