@@ -1,0 +1,26 @@
+Juliet Clarke - The 5-Minute Smoothie Recipe Book
+Two-sided flyer print files (6 options)
+
+TRIM SIZE      8.5 x 11 inches (US Letter)
+BLEED          0.125 inch on all sides, already included.
+               Each PDF page is 8.75 x 11.25 inches, and the TrimBox is set
+               to 8.5 x 11, so your RIP should read the trim correctly.
+CROP MARKS     Not drawn, on purpose - most printers add their own from the
+               TrimBox, and marks baked into the file cause size mismatches
+               on online uploads. Ask us if you need a marked version.
+PAGE ORDER     Page 1 = front. Page 2 = back. Print double-sided,
+               flip on the long edge.
+COLOR          RGB. Please convert to CMYK with your house profile.
+               The deep purples will print a little less bright than they
+               look on screen; a proof is worth it on Options B, D and E.
+RESOLUTION     Fronts are 300 dpi at trim size. Backs are vector text with
+               fonts embedded, so the type is sharp at any size.
+               The photographs inside some fronts came from smaller
+               originals: Option C about 133 dpi, B about 174, F about 185,
+               D about 186, A and E 300 or better. C is the one to proof.
+SAFE AREA      Type and QR codes sit at least 0.3 inch inside trim.
+QR CODE        Links to the book site; the web address is also printed
+               under it on the back.
+
+Options: A The Cover, B Meet Juliet, C Fresh Lemons, D The Author,
+E Bold Purple, F The Seated Portrait.
