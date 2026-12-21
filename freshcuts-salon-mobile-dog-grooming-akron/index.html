@@ -168,7 +168,7 @@ footer{background:#2f4531;color:#dbe8d8;padding:36px 0 28px}
 <section class="hero">
 <div class="wrap hero-grid">
 <div>
-<span class="eyebrow">★ Rated 4.9 on ThreeBestRated  ·  Grooming dogs since 2005</span>
+<span class="eyebrow">★ 4.9 score on ThreeBestRated  ·  Grooming dogs since 2005</span>
 <h1>A calmer, kinder groom — <em>at our salon or at your door.</em></h1>
 <p class="lead">Freshcuts Salon &amp; Mobile Dog Grooming has been caring for Akron dogs since 2005. Come to us on Killian Road, or let the groom come to you — with all-natural shampoos, a gentle blow-dry and brush-out, and plenty of patience.</p>
 <div class="hero-ctas">
@@ -290,7 +290,7 @@ footer{background:#2f4531;color:#dbe8d8;padding:36px 0 28px}
 <div class="foot">
 <div>
 <strong>Freshcuts Salon &amp; Mobile Dog Grooming</strong>
-<p>Pet grooming in Akron since 2005 — full salon grooming, mobile grooming at your home, and all-natural foods and treats. Rated 4.9 on ThreeBestRated.</p>
+<p>Pet grooming in Akron since 2005 — full salon grooming, mobile grooming at your home, and all-natural foods and treats. 4.9 score on ThreeBestRated.</p>
 </div>
 <div>
 <p style="margin:0 0 8px;color:#dbe8d8"><strong style="font-size:15px">Get in touch</strong></p>
@@ -301,7 +301,7 @@ footer{background:#2f4531;color:#dbe8d8;padding:36px 0 28px}
 </div>
 <div class="copy">
 <span>© Freshcuts Salon &amp; Mobile Dog Grooming — Akron, OH</span>
-<span>Tue–Fri 8am–4pm · Sat 8am–2pm · Mon &amp; Sun Closed</span>
+<span>Tue–Fri 8am–4:30pm · Sat 8am–2pm · Mon &amp; Sun Closed</span>
 </div>
 </div>
 </footer>
@@ -317,7 +317,7 @@ footer{background:#2f4531;color:#dbe8d8;padding:36px 0 28px}
   function status(){
     var n = akronNow(), d = n.getDay(), mins = n.getHours()*60+n.getMinutes();
     var open=null, close=null;
-    if(d>=2 && d<=5){ open=8*60; close=16*60; }
+    if(d>=2 && d<=5){ open=8*60; close=16*60+30; }
     else if(d===6){ open=8*60; close=14*60; }
     var isOpen = open!==null && mins>=open && mins<close;
     var fmt=function(m){ var h=Math.floor(m/60), mm=m%60, ap=h>=12?'PM':'AM'; h=h%12; if(h===0)h=12; return h+(mm?':'+('0'+mm).slice(-2):'')+' '+ap; };
