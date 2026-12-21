@@ -313,7 +313,7 @@
 .wrap{padding-left:32px!important;padding-right:32px!important}
 @media (max-width:899px){.wrap{padding-left:28px!important;padding-right:28px!important}}
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TattooParlor", "name": "Homage Tattoo", "address": {"@type": "PostalAddress", "streetAddress": "5224 South Tacoma Way", "addressLocality": "Tacoma", "addressRegion": "WA", "postalCode": "98409", "addressCountry": "US"}, "telephone": "(253) 474-1900", "openingHours": ["Mo-Th 12:00-20:00", "Fr-Sa 12:00-22:00", "Su 11:00-19:00"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TattooParlor", "name": "Homage Tattoo", "address": {"@type": "PostalAddress", "streetAddress": "5224 South Tacoma Way", "addressLocality": "Tacoma", "addressRegion": "WA", "postalCode": "98409", "addressCountry": "US"}, "telephone": "(253) 474-1900", "openingHours": ["Mo 12:00-20:00", "We 12:00-20:00", "Fr-Sa 12:00-20:00", "Su 11:00-19:00"]}</script>
 </head>
   <body>
 
@@ -470,10 +470,10 @@
           <p class="script" style="color:var(--gold)">Fresh off the chair</p>
           <h2>The Work</h2>
           <div class="rule">★ ★ ★</div>
-          <p style="color:#e9dfc6">Real pieces from the shop — a traditional heart in full color, fine-line blackwork, and the classics side by side.</p>
+          <p style="color:#e9dfc6">Custom, vintage, and modern tattoos — from small intricate designs to large-scale pieces.</p>
         </div>
         
-        <p class="work-note">Swing by the shop to see the full flash wall — new sheets go up as fast as the chairs turn over.</p>
+        <p class="work-note">Swing by the shop to see the flash wall and talk over your idea.</p>
       </div>
     </section>
 
@@ -519,11 +519,11 @@
             <table class="hours-table">
               <tbody id="hoursBody">
                 <tr data-day="1"><th>Monday</th><td>12:00 PM – 8:00 PM</td></tr>
-                <tr data-day="2"><th>Tuesday</th><td>12:00 PM – 8:00 PM</td></tr>
+                <tr data-day="2"><th>Tuesday</th><td class="closed">Closed</td></tr>
                 <tr data-day="3"><th>Wednesday</th><td>12:00 PM – 8:00 PM</td></tr>
-                <tr data-day="4"><th>Thursday</th><td>12:00 PM – 8:00 PM</td></tr>
-                <tr data-day="5"><th>Friday</th><td>12:00 PM – 10:00 PM</td></tr>
-                <tr data-day="6"><th>Saturday</th><td>12:00 PM – 10:00 PM</td></tr>
+                <tr data-day="4"><th>Thursday</th><td class="closed">Closed</td></tr>
+                <tr data-day="5"><th>Friday</th><td>12:00 PM – 8:00 PM</td></tr>
+                <tr data-day="6"><th>Saturday</th><td>12:00 PM – 8:00 PM</td></tr>
                 <tr data-day="0"><th>Sunday</th><td>11:00 AM – 7:00 PM</td></tr>
               </tbody>
             </table>
@@ -606,7 +606,7 @@
         <p class="foot-brand">HOMAGE ✶ TATTOO</p>
         <p class="foot-script">Bold will hold.</p>
         <p>5224 South Tacoma Way · Tacoma, WA 98409 · <a href="tel:+12534741900">(253) 474-1900</a></p>
-        <p class="foot-hours">Mon–Thu 12–8 · Fri–Sat 12–10 · Sun 11–7</p>
+        <p class="foot-hours">Mon, Wed, Fri &amp; Sat 12–8 · Sun 11–7 · Tue &amp; Thu closed</p>
         <p class="foot-fine">Walk-ins welcome on open days.</p>
       </div>
     </footer>
@@ -620,7 +620,7 @@
 
         /* Shop hours in Tacoma time (America/Los_Angeles).
            day: JS weekday 0=Sun..6=Sat -> [open, close] in 24h, or null when closed */
-        var HOURS = { 0: [11, 19], 1: [12, 20], 2: [12, 20], 3: [12, 20], 4: [12, 20], 5: [12, 22], 6: [12, 22] };
+        var HOURS = { 0: [11, 19], 1: [12, 20], 2: null, 3: [12, 20], 4: null, 5: [12, 20], 6: [12, 20] };
         function tacomaNow() {
           try {
             var parts = new Intl.DateTimeFormat("en-US", {
