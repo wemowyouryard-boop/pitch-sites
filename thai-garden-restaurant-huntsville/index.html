@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%237A1F6D'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'%3ET%3C/text%3E%3C/svg%3E" />
 <title>Thai Garden Restaurant — Huntsville's First Thai Restaurant, Since 1991</title>
-<meta name="description" content="Thai Garden Restaurant at 800 Wellman Avenue NE, Huntsville, AL. Huntsville's first Thai restaurant, serving authentic Thai cuisine since 1991. Pad Thai, green curry, tom yum, catering and takeout. Call (256) 534-0122." />
+<meta name="description" content="Thai Garden Restaurant at 800 Wellman Avenue NE, Huntsville, AL. Huntsville's first Thai restaurant, serving authentic Thai cuisine since 1991. Pad Thai, green curry, tom yum, and takeout. Call (256) 534-0122." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -270,7 +270,7 @@
 <div class="topstrip">
   <div class="wrap">
     <span><span class="status-dot" id="statusDot"></span><span id="statusText">800 Wellman Avenue NE, Huntsville, AL 35801</span></span>
-    <span>Call for takeout &amp; catering: <a href="tel:+12565340122">(256) 534-0122</a></span>
+    <span>Call for takeout: <a href="tel:+12565340122">(256) 534-0122</a></span>
   </div>
 </div>
 
@@ -285,7 +285,6 @@
       <a href="#story">Our Story</a>
       <a href="#dishes">Signature Dishes</a>
       <a href="#hours">Hours</a>
-      <a href="#catering">Catering</a>
       <a href="#visit">Visit Us</a>
       <a class="callbtn" href="tel:+12565340122">☎ (256) 534-0122</a>
     </div>
@@ -427,29 +426,6 @@
   </div>
 </section>
 
-<section class="catering" id="catering">
-  <div class="wrap">
-    <div class="grid">
-      <div class="reveal">
-        <div class="sec-head" style="margin-bottom:0;">
-          <p class="kicker">Catering</p>
-          <h2>Thai Garden at Your Table</h2>
-          <p>From office lunches to family celebrations, let Huntsville's original Thai kitchen feed your gathering. Our catering brings the same dishes our dining room is known for — fresh, generous, and made to travel.</p>
-        </div>
-        <ul>
-          <li>Signature dishes in portions sized for your group</li>
-          <li>Heat levels for every guest — mild to Thai hot</li>
-          <li>Takeout platters for pick-up at the restaurant</li>
-          <li>Call ahead and we'll help you plan the spread</li>
-        </ul>
-        <a class="btn btn-plum" href="tel:+12565340122">Plan Catering — (256) 534-0122</a>
-      </div>
-      <div class="reveal">
-        
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="visit" id="visit">
   <div class="wrap">
@@ -466,7 +442,7 @@
       <div class="visit-card reveal">
         <span class="ic" aria-hidden="true">☎</span>
         <h3>Call Ahead</h3>
-        <p>Takeout orders, questions,<br />and catering inquiries:<br /><a href="tel:+12565340122">(256) 534-0122</a></p>
+        <p>Takeout orders, questions,<br /><a href="tel:+12565340122">(256) 534-0122</a></p>
       </div>
       <div class="visit-card reveal">
         <span class="ic" aria-hidden="true">◷</span>
@@ -545,7 +521,7 @@
     var nowLine = document.getElementById('nowLine');
     nowLine.innerHTML = (status === 'open'
       ? 'We are <strong>open now</strong> — kitchen closes ' + detail.split('closes ')[1] + '. '
-      : '<strong>' + detail + '.</strong> ') + 'Call <strong>(256) 534-0122</strong> for takeout &amp; catering.';
+      : '<strong>' + detail + '.</strong> ') + 'Call <strong>(256) 534-0122</strong> for takeout.';
   } catch(e){ /* static fallback text remains */ }
 
 })();
