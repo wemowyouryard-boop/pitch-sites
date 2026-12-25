@@ -139,6 +139,37 @@
     text-align:center;font-size:.75rem;letter-spacing:.22em;color:#6f6450;text-transform:uppercase;
     pointer-events:none;
   }
+  img.talisman{cursor:zoom-in}
+  #lightbox{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:rgba(5,4,2,.97);
+    align-items:center;justify-content:center;
+    overflow:hidden;touch-action:none;
+  }
+  #lightbox.open{display:flex}
+  #lightbox img{
+    max-width:100vw;max-height:100vh;max-height:100dvh;
+    width:auto;height:auto;object-fit:contain;
+    transform-origin:center center;
+    cursor:zoom-in;user-select:none;-webkit-user-select:none;
+    -webkit-user-drag:none;touch-action:none;
+  }
+  #lightbox.zoomed img{cursor:grab}
+  #lightbox.zoomed img:active{cursor:grabbing}
+  #lbclose{
+    position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:101;
+    background:rgba(12,11,9,.85);color:var(--ink);
+    border:1px solid var(--gold-dim);border-radius:50%;
+    width:46px;height:46px;font-size:1.35rem;line-height:1;cursor:pointer;
+    display:none;align-items:center;justify-content:center;
+  }
+  #lightbox.open + #lbclose{display:flex}
+  #lbhint{
+    position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:101;
+    text-align:center;font-size:.72rem;letter-spacing:.22em;color:#8a7c5e;text-transform:uppercase;
+    pointer-events:none;display:none;
+  }
+  #lightbox.open ~ #lbhint{display:block}
 </style>
 </head>
 <body>
@@ -359,7 +390,11 @@
   <p class="dim">Forget the magick.</p>
 </section>
 
-<div class="hint" id="hint">Tap to continue</div>
+<div class="hint" id="hint">Tap to continue &middot; tap the talisman to zoom</div>
+
+<div id="lightbox" role="dialog" aria-label="Talisman enlarged"><img id="lbimg" alt="The Master Money Talisman enlarged"></div>
+<button id="lbclose" aria-label="Close zoom">&#10005;</button>
+<div id="lbhint">Tap to zoom &middot; pinch or drag to look closer &middot; &#10005; to close</div>
 
 <script>
 (function(){
@@ -385,12 +420,83 @@
   }
   function next(){ show(cur + 1); }
   function prev(){ show(cur - 1); }
+  /* ---- Talisman zoom lightbox ---- */
+  var lb = document.getElementById('lightbox');
+  var lbimg = document.getElementById('lbimg');
+  var lbclose = document.getElementById('lbclose');
+  lbimg.src = TALISMAN;
+  var scale = 1, panX = 0, panY = 0;
+  function applyTransform(){
+    lbimg.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + scale + ')';
+    lb.classList.toggle('zoomed', scale > 1);
+  }
+  function resetZoom(){ scale = 1; panX = 0; panY = 0; applyTransform(); }
+  function openLB(){ resetZoom(); lb.classList.add('open'); }
+  function closeLB(){ lb.classList.remove('open'); resetZoom(); }
+  var pointers = {}, pinchDist = 0, lastX = 0, lastY = 0, moved = 0, downAt = 0;
+  lb.addEventListener('pointerdown', function(e){
+    pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+    lastX = e.clientX; lastY = e.clientY; moved = 0; downAt = Date.now();
+    if(Object.keys(pointers).length === 2){
+      var p = Object.values(pointers);
+      pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    }
+    lb.setPointerCapture && e.target === lbimg && lbimg.setPointerCapture(e.pointerId);
+    e.stopPropagation();
+  });
+  lb.addEventListener('pointermove', function(e){
+    if(!pointers[e.pointerId]) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+    if(Object.keys(pointers).length === 2){
+      var p = Object.values(pointers);
+      var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      if(pinchDist > 0){ scale = Math.min(5, Math.max(1, scale * d / pinchDist)); }
+      pinchDist = d; moved += Math.abs(dx) + Math.abs(dy);
+      applyTransform();
+    } else if(scale > 1){
+      panX += dx; panY += dy; moved += Math.abs(dx) + Math.abs(dy);
+      applyTransform();
+    }
+    lastX = e.clientX; lastY = e.clientY;
+    e.stopPropagation();
+  });
+  function endPointer(e){
+    delete pointers[e.pointerId];
+    if(Object.keys(pointers).length < 2) pinchDist = 0;
+    e.stopPropagation();
+  }
+  lb.addEventListener('pointerup', function(e){
+    var wasTap = (Date.now() - downAt) < 350 && moved < 8 && Object.keys(pointers).length <= 1;
+    endPointer(e);
+    if(wasTap){
+      if(scale > 1){ resetZoom(); }
+      else { scale = 2.6; applyTransform(); }
+    }
+    if(scale <= 1){ panX = 0; panY = 0; applyTransform(); }
+  });
+  lb.addEventListener('pointercancel', endPointer);
+  lb.addEventListener('wheel', function(e){
+    e.preventDefault(); e.stopPropagation();
+    scale = Math.min(5, Math.max(1, scale * (e.deltaY < 0 ? 1.15 : 0.87)));
+    if(scale <= 1){ panX = 0; panY = 0; }
+    applyTransform();
+  }, {passive:false});
+  lb.addEventListener('click', function(e){ e.stopPropagation(); });
+  lbclose.addEventListener('click', function(e){ e.stopPropagation(); closeLB(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lb.classList.contains('open')){ closeLB(); }
+  });
+
   document.addEventListener('click', function(e){
+    if(lb.classList.contains('open')) return;
     if(e.target === back || back.contains(e.target)) return;
+    if(e.target.classList && e.target.classList.contains('talisman')){ openLB(); return; }
     next();
   });
   back.addEventListener('click', function(e){ e.stopPropagation(); prev(); });
   document.addEventListener('keydown', function(e){
+    if(lb.classList.contains('open')) return;
     if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); next(); }
     if(e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
   });
@@ -399,6 +505,7 @@
     if(e.changedTouches.length){ tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }
   }, {passive:true});
   document.addEventListener('touchend', function(e){
+    if(lb.classList.contains('open')){ tx = null; ty = null; return; }
     if(tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
     var dy = e.changedTouches[0].clientY - ty;
