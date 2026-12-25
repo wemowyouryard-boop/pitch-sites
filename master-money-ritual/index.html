@@ -55,6 +55,12 @@
   .slide.before{transform:translateX(-26px)}
   .slide>:first-child{margin-top:auto}
   .slide>:last-child{margin-bottom:auto}
+  /* Nothing on a slide may shrink or overlay: every block keeps its full
+     height in normal flow and the slide scrolls instead. The talisman in
+     particular must never ride on top of the words above or below it. */
+  .slide>*{flex-shrink:0}
+  .slide p,.slide h1,.slide h2,.slide .kicker,.slide .words,.slide .rule{position:relative;z-index:2}
+  .talisman,.scanview{position:relative;z-index:1}
   .kicker{
     font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;
     color:var(--gold);margin-bottom:1.1em;
@@ -86,8 +92,8 @@
   .talisman{
     display:block;width:auto;height:auto;
     object-fit:contain;
-    flex:0 1 auto;min-height:0;min-width:0;
-    max-width:min(88vw,480px);max-height:54vh;max-height:54dvh;
+    flex:none;min-height:0;min-width:0;
+    max-width:min(88vw,480px);max-height:44vh;max-height:44dvh;
     padding:clamp(14px,3.4vw,22px);
     background:linear-gradient(160deg,#17130c 0%,#100d07 100%);
     border:1px solid var(--gold);
@@ -96,7 +102,7 @@
     margin:.9em auto 1.15em;
   }
   .scanview{
-    overflow:visible;flex:0 1 auto;min-height:0;
+    overflow:visible;flex:none;min-height:0;
     padding:18px;margin:.35em auto .6em;line-height:0;
   }
   .scanview .talisman{margin:0}
@@ -115,8 +121,8 @@
   .slide.active .magstrip{opacity:1}
   .magclone{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;max-height:none;margin:0}
   .magpic{display:block;width:100%;height:100%}
-  .talisman.scan10{max-width:min(82vw,430px);max-height:44vh;max-height:44dvh}
-  .talisman.small{max-width:min(74vw,360px);max-height:38vh;max-height:38dvh}
+  .talisman.scan10{max-width:min(82vw,430px);max-height:36vh;max-height:36dvh}
+  .talisman.small{max-width:min(74vw,360px);max-height:30vh;max-height:30dvh}
   .scanstep{
     font-size:clamp(2.4rem,11vw,3.6rem);color:var(--gold);line-height:1;margin-bottom:.25em;
   }
