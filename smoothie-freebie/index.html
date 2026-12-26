@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Free Smoothie Recipes — Juliet Clarke</title>
+<meta name="description" content="Get 5 free taster smoothie recipes from Juliet Clarke, author of The 5-Minute Smoothie Recipe Book. Plus a weekend-only discount code for readers on the list.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥤</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #2b2b2b; background: #fdfaff; line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 48px; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  .hero {
+    background: linear-gradient(160deg, #4a148c 0%, #7b1fa2 60%, #ab47bc 100%);
+    color: #fff; text-align: center;
+    padding: 44px 20px 40px; margin: 0 -18px 30px;
+  }
+  .hero .kicker {
+    font-family: Arial, Helvetica, sans-serif; font-weight: bold;
+    letter-spacing: 3px; font-size: 13px; color: #ffd54f; text-transform: uppercase;
+  }
+  .hero h1 { font-size: 46px; line-height: 1.08; margin: 12px 0 10px; }
+  .hero h1 .big { font-size: 62px; color: #ffd54f; }
+  .hero p { font-size: 19px; max-width: 480px; margin: 0 auto 22px; }
+  .hero .cover {
+    width: 230px; margin: 0 auto 24px; border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.4); cursor: zoom-in;
+  }
+  .cta-btn {
+    display: inline-block; background: #ec407a; color: #fff; text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 19px;
+    padding: 16px 30px; border-radius: 999px; border: none; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,.28); width: 100%; max-width: 420px;
+  }
+  .cta-btn:active { transform: scale(.98); }
+  .hero .fineprint { font-size: 14px; margin-top: 14px; color: #e1bee7; }
+
+  h2 {
+    font-size: 30px; color: #4a148c; line-height: 1.2;
+    margin: 38px 0 12px; text-align: center;
+  }
+  .section-intro { text-align: center; font-size: 17px; margin-bottom: 18px; }
+
+  .recipe-list { list-style: none; }
+  .recipe-list li {
+    background: #faf3fc; border-left: 8px solid #ab47bc; border-radius: 8px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .recipe-list .rname { font-weight: bold; font-size: 20px; color: #4a148c; display: block; }
+  .recipe-list .rdesc { font-size: 15.5px; }
+  .recipe-list li:nth-child(1) { border-left-color: #ec407a; }
+  .recipe-list li:nth-child(2) { border-left-color: #43a047; }
+  .recipe-list li:nth-child(3) { border-left-color: #fb8c00; }
+  .recipe-list li:nth-child(4) { border-left-color: #6d4c41; }
+  .recipe-list li:nth-child(5) { border-left-color: #f9a825; }
+
+  .form-card {
+    background: #fff; border: 3px solid #7b1fa2; border-radius: 16px;
+    padding: 26px 20px; margin-top: 10px;
+    box-shadow: 0 10px 26px rgba(74,20,140,.14);
+  }
+  .form-card label {
+    display: block; font-family: Arial, Helvetica, sans-serif; font-weight: bold;
+    font-size: 15px; color: #4a148c; margin: 14px 0 6px;
+  }
+  .form-card input {
+    width: 100%; font-size: 17px; padding: 14px 12px;
+    border: 2px solid #ce93d8; border-radius: 10px; font-family: Arial, Helvetica, sans-serif;
+  }
+  .form-card input:focus { outline: none; border-color: #7b1fa2; }
+  .form-card .cta-btn { margin-top: 20px; max-width: none; }
+  .form-msg { display: none; border-radius: 10px; padding: 14px 16px; margin-top: 16px; font-size: 16px; }
+  .form-msg.err { display: block; background: #fdecea; color: #8e1414; border: 1.5px solid #e57373; }
+  .success-panel { display: none; text-align: center; padding: 8px 0 2px; }
+  .success-panel .tick { font-size: 44px; }
+  .success-panel h3 { font-size: 24px; color: #4a148c; margin: 6px 0 8px; }
+  .success-panel p { font-size: 16.5px; margin-bottom: 18px; }
+
+  .discount-card {
+    border-radius: 16px; padding: 28px 20px; text-align: center; margin-top: 10px;
+  }
+  .discount-open { background: linear-gradient(160deg, #fff8e1, #ffecb3); border: 3px dashed #c9a227; }
+  .discount-closed { background: #f3e5f5; border: 3px solid #ce93d8; }
+  .discount-card .d-kicker {
+    font-family: Arial, Helvetica, sans-serif; font-weight: bold; letter-spacing: 2px;
+    font-size: 13px; text-transform: uppercase; color: #8d6e00;
+  }
+  .discount-closed .d-kicker { color: #7b1fa2; }
+  .code-box {
+    font-family: 'Courier New', monospace; font-weight: bold; font-size: 34px;
+    letter-spacing: 3px; color: #4a148c; background: #fff;
+    border: 2px solid #c9a227; border-radius: 12px;
+    padding: 14px 8px; margin: 16px auto 12px; max-width: 360px; word-break: break-all;
+  }
+  .copy-btn {
+    background: #4a148c; color: #fff; border: none; cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 16px;
+    padding: 12px 26px; border-radius: 999px;
+  }
+  .discount-card p { font-size: 16.5px; margin-top: 12px; }
+
+  .about { text-align: center; }
+  .about .portrait {
+    width: 210px; margin: 4px auto 16px; border-radius: 50%;
+    border: 5px solid #ec407a; cursor: zoom-in; aspect-ratio: 1/1; object-fit: cover;
+  }
+  .about p { font-size: 17px; text-align: left; }
+  .about p + p { margin-top: 10px; }
+
+  footer {
+    text-align: center; font-size: 14px; color: #8e6aa8; margin-top: 44px;
+    border-top: 1.5px solid #e1bee7; padding-top: 18px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    background: rgba(20, 4, 34, .94); align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; transition: transform .25s; cursor: zoom-in; }
+  .lightbox img.zoomed { transform: scale(2); cursor: zoom-out; }
+  .lightbox .close {
+    position: absolute; top: 14px; right: 18px; color: #fff; background: none; border: none;
+    font-size: 40px; line-height: 1; cursor: pointer; font-family: Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">A free gift from Juliet Clarke</div>
+    <h1><span class="big">5 FREE</span><br>Smoothie Recipes</h1>
+    <p>Five fresh, feel-good smoothies — each one ready in just 5 minutes — yours to download in seconds, free.</p>
+    <img class="cover zoomable" src="book-cover.jpg" alt="The cover of The 5-Minute Smoothie Recipe Book by Juliet Clarke — Juliet holding a bowl of lemons, with strawberries and berries beside her">
+    <a class="cta-btn" href="#freebie">Yes — Send My Free Recipes</a>
+    <div class="fineprint">From the author of <i>The 5-Minute Smoothie Recipe Book</i> — 102 Easy Blends for Energy &amp; Everyday Wellness</div>
+  </div>
+
+  <h2>What's Inside Your Free Taster Pack</h2>
+  <p class="section-intro">Five brand-new taster recipes, written by Juliet as a welcome gift for new readers:</p>
+  <ul class="recipe-list">
+    <li><span class="rname">Berry Sunrise Blast</span><span class="rdesc">Bright, sweet, and full of morning energy — strawberries, blueberries, and banana.</span></li>
+    <li><span class="rname">Green Glow</span><span class="rdesc">Sweet tropical fruit with gentle greens — you'd never guess there's spinach in it.</span></li>
+    <li><span class="rname">Tropical Paradise</span><span class="rdesc">Mango, pineapple, and creamy coconut — a little holiday in a glass.</span></li>
+    <li><span class="rname">Chocolate Peanut Butter Cup</span><span class="rdesc">Tastes like dessert, blends like breakfast. Rich, creamy, satisfying.</span></li>
+    <li><span class="rname">Citrus Ginger Zing</span><span class="rdesc">Fresh, zingy, and wide-awake — the afternoon-slump buster.</span></li>
+  </ul>
+
+  <h2 id="freebie">Get Your Free Recipes</h2>
+  <p class="section-intro">Pop in your name and email, and your free taster pack is yours to download right away. You'll also be first to hear when a discount window opens.</p>
+  <div class="form-card">
+    <form id="freebieForm" novalidate>
+      <label for="fName">Your name</label>
+      <input type="text" id="fName" name="name" autocomplete="name" placeholder="e.g. Jane Smith">
+      <label for="fEmail">Your email</label>
+      <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@example.com">
+      <button type="submit" class="cta-btn" id="sendBtn">Send My Free Recipes</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+    <div class="success-panel" id="successPanel">
+      <div class="tick">🎉</div>
+      <h3>You're in! Here are your recipes:</h3>
+      <p>Tap below to download your free taster pack — and keep an eye on your inbox for discount-window news.</p>
+      <a class="cta-btn" href="free-recipes.pdf" download>Download My 5 Free Recipes (PDF)</a>
+    </div>
+  </div>
+
+  <h2>A Little Treat for Readers</h2>
+  <p class="section-intro">Juliet opens a short discount window on her book from time to time — never for long, and only readers on the list hear about it first.</p>
+  <div class="discount-card" id="discountCard">
+    <div class="d-kicker" id="discountKicker">Discount window</div>
+    <div id="discountBody"><p>Checking the window…</p></div>
+  </div>
+
+  <h2>Meet Juliet</h2>
+  <div class="about">
+    <img class="portrait zoomable" src="juliet.jpg" alt="Juliet Clarke smiling, with long dark hair and tortoiseshell glasses">
+    <p>Juliet Clarke is the author of <i>The 5-Minute Smoothie Recipe Book</i> — 102 easy blends for energy and everyday wellness, every one of them ready in about five minutes.</p>
+    <p>Her recipes are built for real life: simple ingredients, a basic blender, and almost no washing up. Start with the five free tasters above — and when a discount window opens, use your code at checkout when you grab your copy of the full book.</p>
+  </div>
+
+  <footer>© Juliet Clarke · The 5-Minute Smoothie Recipe Book</footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+/* ============================================================
+   DISCOUNT WINDOW — the scarcity rule lives here, in one place.
+   The code below is ACTIVE only on the days listed in activeDays
+   (visitor's local time; 0 = Sunday … 5 = Friday, 6 = Saturday).
+   Current rule: Friday, Saturday and Sunday each week —
+   "this weekend only". To change the window, edit activeDays,
+   code, or label only.
+   ============================================================ */
+var DISCOUNT = {
+  code: "SMOOTHIE20",
+  label: "20% off",
+  activeDays: [5, 6, 0]
+};
+
+(function renderDiscount() {
+  var card = document.getElementById('discountCard');
+  var kicker = document.getElementById('discountKicker');
+  var body = document.getElementById('discountBody');
+  var now = new Date();
+  var today = now.getDay();
+  if (DISCOUNT.activeDays.indexOf(today) !== -1) {
+    card.classList.add('discount-open');
+    kicker.textContent = 'This weekend only — window open now';
+    body.innerHTML =
+      '<div class="code-box">' + DISCOUNT.code + '</div>' +
+      '<button class="copy-btn" id="copyBtn">Copy the code</button>' +
+      '<p><strong>' + DISCOUNT.label + '</strong> the full book — use code <strong>' + DISCOUNT.code +
+      '</strong> at checkout when you grab your copy. The window closes Sunday night, so don\'t leave it too long.</p>';
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      var btn = this;
+      function done() { btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy the code'; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(DISCOUNT.code).then(done, done);
+      } else { done(); }
+    });
+  } else {
+    card.classList.add('discount-closed');
+    kicker.textContent = 'Discount window';
+    var daysAhead = 1;
+    while (DISCOUNT.activeDays.indexOf((today + daysAhead) % 7) === -1) { daysAhead++; }
+    var opens = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead);
+    var when = opens.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    body.innerHTML =
+      '<p><strong>The discount window is closed right now.</strong></p>' +
+      '<p>The next window opens <strong>' + when + '</strong> — and it only stays open for the weekend. ' +
+      'Join the list above and we\'ll email you the moment it opens, so you never miss it.</p>';
+  }
+})();
+
+/* ---- Freebie form: FormSubmit AJAX, honest success/error ---- */
+document.getElementById('freebieForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var name = document.getElementById('fName').value.trim();
+  var email = document.getElementById('fEmail').value.trim();
+  var msg = document.getElementById('formMsg');
+  var btn = document.getElementById('sendBtn');
+  msg.className = 'form-msg';
+  msg.textContent = '';
+  if (!name || !email || email.indexOf('@') === -1) {
+    msg.className = 'form-msg err';
+    msg.textContent = 'Please add your name and a valid email so we can save your spot on the list.';
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  fetch('https://formsubmit.co/ajax/wemowyouryard@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      email: email,
+      source: 'Smoothie freebie page (Juliet Clarke book funnel)',
+      _subject: 'New smoothie freebie signup — ' + name,
+      _template: 'table'
+    })
+  }).then(function (res) {
+    if (!res.ok) { throw new Error('send failed'); }
+    return res.json();
+  }).then(function () {
+    document.getElementById('freebieForm').style.display = 'none';
+    document.getElementById('successPanel').style.display = 'block';
+  }).catch(function () {
+    msg.className = 'form-msg err';
+    msg.textContent = "Sorry — the signup didn't go through just now. Please try again in a moment.";
+    btn.disabled = false;
+    btn.textContent = 'Send My Free Recipes';
+  });
+});
+
+/* ---- Tap-to-zoom lightbox for photos ---- */
+var lb = document.getElementById('lightbox');
+var lbImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.zoomable').forEach(function (img) {
+  img.addEventListener('click', function () {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbImg.classList.remove('zoomed');
+    lb.classList.add('open');
+  });
+});
+lbImg.addEventListener('click', function () { lbImg.classList.toggle('zoomed'); });
+document.getElementById('lightboxClose').addEventListener('click', function () { lb.classList.remove('open'); });
+lb.addEventListener('click', function (e) { if (e.target === lb) { lb.classList.remove('open'); } });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lb.classList.remove('open'); } });
+</script>
+</body>
+</html>
