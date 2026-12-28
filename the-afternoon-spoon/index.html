@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Afternoon Spoon — Aimee | Easy, Small-Batch, Solo-Friendly Cooking</title>
+<meta name="description" content="The Afternoon Spoon by Aimee — cheeky, cozy cooking inspo for solo + small-batch food lovers. Recipes, rituals & stories that help you fall in love with your kitchen again.">
+<style>
+  :root{
+    --cream:#fdf6ec; --paper:#fffaf2; --teal:#14707a; --teal-dark:#0d4f57;
+    --orange:#e06a2c; --orange-soft:#f4a259; --ink:#33302a; --muted:#7a7264;
+    --line:#ecdcc4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:Georgia,'Times New Roman',serif; background:var(--cream); color:var(--ink); line-height:1.6; overflow-x:hidden;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px;}
+
+  /* header */
+  header{background:var(--teal); color:#fff; text-align:center; padding:14px 16px;}
+  header .brand{font-size:15px; letter-spacing:3px; text-transform:uppercase;}
+  header .brand b{color:var(--orange-soft);}
+
+  /* hero */
+  .hero{text-align:center; padding:44px 20px 8px;}
+  .hero .kicker{color:var(--orange); font-style:italic; font-size:19px;}
+  .hero h1{font-size:clamp(42px,9vw,68px); line-height:1.05; color:var(--teal-dark); margin:8px 0 12px; font-weight:normal;}
+  .hero h1 span{color:var(--orange);}
+  .hero p.lede{font-size:clamp(17px,4.4vw,21px); color:var(--ink); max-width:620px; margin:0 auto;}
+  .hero .byline{margin-top:14px; color:var(--muted); font-style:italic; font-size:16px;}
+  .hero-photo{max-width:520px; margin:30px auto 0; border-radius:14px; overflow:hidden; box-shadow:0 14px 34px rgba(51,48,42,.22); border:6px solid #fff; cursor:zoom-in;}
+  .hero-photo img{width:100%; height:auto;}
+  .tap-hint{text-align:center; color:var(--muted); font-size:13px; font-style:italic; margin-top:8px;}
+
+  /* starburst divider */
+  .burst{text-align:center; color:var(--orange); font-size:22px; letter-spacing:14px; padding:30px 0 4px;}
+
+  /* sections */
+  section{padding:22px 0 8px;}
+  h2{font-size:clamp(26px,6vw,34px); color:var(--teal-dark); text-align:center; font-weight:normal; margin-bottom:8px;}
+  h2 .accent{color:var(--orange);}
+  .section-sub{text-align:center; color:var(--muted); font-style:italic; max-width:560px; margin:0 auto 22px; font-size:16px;}
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:26px 24px; box-shadow:0 4px 14px rgba(51,48,42,.06);}
+  .card p{font-size:17px; margin-bottom:12px;}
+  .card p:last-child{margin-bottom:0;}
+
+  .trio{display:grid; grid-template-columns:1fr; gap:16px;}
+  @media(min-width:640px){ .trio{grid-template-columns:1fr 1fr 1fr;} }
+  .trio .card{text-align:center; padding:24px 18px;}
+  .trio .icon{font-size:34px; margin-bottom:8px;}
+  .trio h3{color:var(--teal-dark); font-size:21px; font-weight:normal; margin-bottom:6px;}
+  .trio p{font-size:15.5px; color:var(--ink);}
+
+  /* follow */
+  .follow{display:grid; grid-template-columns:1fr; gap:12px; max-width:520px; margin:0 auto;}
+  @media(min-width:640px){ .follow{grid-template-columns:1fr 1fr;} }
+  .follow a{display:flex; align-items:center; gap:12px; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px 18px; text-decoration:none; color:var(--ink); font-size:17px; transition:transform .12s ease, box-shadow .12s ease;}
+  .follow a:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(51,48,42,.12);}
+  .follow .fi{font-size:22px; width:28px; text-align:center;}
+  .follow small{display:block; color:var(--muted); font-size:13px; font-style:italic;}
+  .follow a.wide{grid-column:1 / -1; background:var(--teal); color:#fff; border-color:var(--teal);}
+  .follow a.wide small{color:#cfe6e8;}
+
+  .simmer{background:var(--teal-dark); color:#fdf6ec; border-radius:14px; text-align:center; padding:30px 24px; margin:26px 0 8px;}
+  .simmer h2{color:#fff;}
+  .simmer p{max-width:540px; margin:0 auto; font-size:17px;}
+  .simmer .sig{margin-top:12px; font-style:italic; color:var(--orange-soft);}
+
+  footer{text-align:center; color:var(--muted); font-size:14px; padding:34px 16px 40px;}
+  footer .fbrand{color:var(--teal-dark); font-size:16px; letter-spacing:2px; text-transform:uppercase;}
+
+  /* lightbox */
+  .lightbox{position:fixed; inset:0; background:rgba(20,18,14,.94); display:none; align-items:center; justify-content:center; z-index:50;}
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:96vw; max-height:92vh; border-radius:8px; cursor:zoom-out;}
+  .lightbox .close{position:absolute; top:14px; right:20px; color:#fff; font-size:34px; background:none; border:none; cursor:pointer; line-height:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">✦ The <b>Afternoon</b> Spoon ✦</div>
+</header>
+
+<div class="hero">
+  <div class="kicker">easy · small-batch · solo-friendly</div>
+  <h1>The Afternoon <span>Spoon</span></h1>
+  <p class="lede">Cheeky, cozy cooking inspo for solo + small-batch food lovers — recipes, rituals &amp; stories that help you fall in love with your kitchen again.</p>
+  <div class="byline">a food blog by Aimee</div>
+  <div class="hero-photo" id="heroPhoto" title="Tap to zoom">
+    <img src="hero.jpg" alt="A cozy mid-century kitchen with a small table set for one — a bowl of soup, a little skillet dish, fresh bread, and a spoon resting on the plate">
+  </div>
+  <div class="tap-hint">tap the photo to see it full screen</div>
+</div>
+
+<div class="burst">✦ ✦ ✦</div>
+
+<section>
+  <div class="wrap">
+    <h2>Meet <span class="accent">Aimee</span></h2>
+    <p class="section-sub">the cook, photographer, and storyteller behind the spoon</p>
+    <div class="card">
+      <p>The Afternoon Spoon is Aimee's corner of the internet for people who cook for one or two — and believe a small table deserves just as much love as a full one. Her recipes are easy, small-batch, and solo-friendly: real food, right-sized, no giant leftovers staring at you from the fridge all week.</p>
+      <p>The blog took a little nap while Aimee was busy with grad school. Now it's back — freshly redesigned, with her own food photography and a soft spot for mid-century style — and she's stirring up something cozy.</p>
+      <p>Pull up a chair. Afternoon light, a warm kitchen, and a spoon with your name on it.</p>
+    </div>
+  </div>
+</section>
+
+<div class="burst">✦ ✦ ✦</div>
+
+<section>
+  <div class="wrap">
+    <h2>What You'll <span class="accent">Find Here</span></h2>
+    <p class="section-sub">three good things, served warm</p>
+    <div class="trio">
+      <div class="card">
+        <div class="icon">🥄</div>
+        <h3>Recipes</h3>
+        <p>Easy, small-batch recipes made for one or two — cozy favorites scaled down without losing any of the comfort.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🕯️</div>
+        <h3>Rituals</h3>
+        <p>Little kitchen rituals that turn cooking for yourself into the best part of the day, not a chore.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📖</div>
+        <h3>Stories</h3>
+        <p>Warm, cheeky stories from Aimee's kitchen — the kind that make you want to preheat the oven.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="burst">✦ ✦ ✦</div>
+
+<section>
+  <div class="wrap">
+    <h2>Follow <span class="accent">Along</span></h2>
+    <p class="section-sub">find The Afternoon Spoon everywhere — always @theafternoonspoon</p>
+    <div class="follow">
+      <a href="https://www.instagram.com/theafternoonspoon/" target="_blank" rel="noopener"><span class="fi">📸</span><span>Instagram<small>recipes, reels &amp; kitchen moments</small></span></a>
+      <a href="https://www.facebook.com/theafternoonspoon" target="_blank" rel="noopener"><span class="fi">👍</span><span>Facebook<small>the Afternoon Spoon page</small></span></a>
+      <a href="https://www.pinterest.com/theafternoonspoon/" target="_blank" rel="noopener"><span class="fi">📌</span><span>Pinterest<small>pin-worthy small-batch ideas</small></span></a>
+      <a href="https://www.tiktok.com/@theafternoonspoon" target="_blank" rel="noopener"><span class="fi">🎵</span><span>TikTok<small>quick cooking clips</small></span></a>
+      <a class="wide" href="https://theafternoonspoon.com" target="_blank" rel="noopener"><span class="fi">🥄</span><span>theafternoonspoon.com<small>her home on the web — the good stuff is almost ready</small></span></a>
+    </div>
+
+    <div class="simmer">
+      <h2>Something's Simmering…</h2>
+      <p>Aimee is in the kitchen stirring up something cozy — the full blog is on its way. Until then, come say hello on social, and get ready to fall in love with your kitchen again.</p>
+      <div class="sig">— with love, The Afternoon Spoon</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">The Afternoon Spoon</div>
+  <p>Easy, small-batch, solo-friendly cooking · by Aimee<br>@theafternoonspoon everywhere</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lbClose" aria-label="Close">✕</button>
+  <img src="hero.jpg" alt="A cozy mid-century kitchen with a small table set for one — full view">
+</div>
+
+<script>
+  var lb = document.getElementById('lightbox');
+  document.getElementById('heroPhoto').addEventListener('click', function(){ lb.classList.add('open'); });
+  document.getElementById('lbClose').addEventListener('click', function(){ lb.classList.remove('open'); });
+  lb.addEventListener('click', function(e){ if(e.target !== document.querySelector('#lightbox img')) lb.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+
+</body>
+</html>
