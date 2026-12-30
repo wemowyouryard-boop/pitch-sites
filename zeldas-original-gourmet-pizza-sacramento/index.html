@@ -237,7 +237,7 @@
         <div class="hero-meta">
           <span><strong>Find us</strong> &nbsp;1415 21st St, Sacramento</span>
           <span><strong>Dinner</strong> &nbsp;Every night from 5pm</span>
-          <span><strong>Lunch</strong> &nbsp;Mon–Fri 11:30am–2:30pm</span>
+          <span><strong>Lunch</strong> &nbsp;Thu–Fri 11:30am–2:30pm</span>
         </div>
       </div>
       <div class="hero-photo">
@@ -390,7 +390,8 @@
           <h3>Hours</h3>
           <div class="open-pill closed" id="openPill"><i></i><span id="openText">Checking hours…</span></div>
           <table class="hours" aria-label="Opening hours">
-            <tr data-days="1,2,3,4,5"><td>Monday – Friday</td><td>11:30am – 2:30pm<br>5:00pm – 9:00pm</td></tr>
+            <tr data-days="1,2,3"><td>Monday – Wednesday</td><td>5:00pm – 9:00pm</td></tr>
+            <tr data-days="4,5"><td>Thursday – Friday</td><td>11:30am – 2:30pm<br>5:00pm – 9:00pm</td></tr>
             <tr data-days="6"><td>Saturday</td><td>5:00pm – 9:00pm</td></tr>
             <tr data-days="0"><td>Sunday</td><td>5:00pm – 9:00pm</td></tr>
           </table>
@@ -455,15 +456,16 @@
   });
 
   // Open-now indicator + highlight today's hours row
-  // Hours (Sacramento local time): Mon-Fri 11:30-14:30 & 17:00-21:00; Sat & Sun 17:00-21:00
+  // Hours (Sacramento local time): Thu-Fri 11:30-14:30 & daily 17:00-21:00
   try{
     var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
     var day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
     var open=false, label='';
     var weekday = day>=1 && day<=5;
-    if(weekday && mins>=690 && mins<870){ open=true; label='Open now — lunch until 2:30pm'; }
+    var lunchday = day===4 || day===5;
+    if(lunchday && mins>=690 && mins<870){ open=true; label='Open now — lunch until 2:30pm'; }
     else if(mins>=1020 && mins<1260){ open=true; label='Open now — dinner until 9:00pm'; }
-    else if(weekday && mins<690){ label='Closed — opens 11:30am for lunch'; }
+    else if(lunchday && mins<690){ label='Closed — opens 11:30am for lunch'; }
     else if(weekday && mins>=870 && mins<1020){ label='Closed — reopens 5:00pm for dinner'; }
     else if(!weekday && mins<1020){ label='Closed — opens 5:00pm tonight'; }
     else { label='Closed — see hours below'; }

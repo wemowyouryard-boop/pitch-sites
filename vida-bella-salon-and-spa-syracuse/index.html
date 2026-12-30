@@ -319,7 +319,7 @@
 .header-in,.hero,footer,section{padding-left:32px!important;padding-right:32px!important}
 @media (max-width:899px){.header-in,.hero,footer,section{padding-left:28px!important;padding-right:28px!important}}
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Vida Bella Salon and Spa", "address": {"@type": "PostalAddress", "streetAddress": "610 Nottingham Road", "addressLocality": "Syracuse", "addressRegion": "NY", "postalCode": "13224", "addressCountry": "US"}, "telephone": "(315) 251-2502", "openingHours": ["Mo 12:00-19:00", "Tu-We 11:00-19:00", "Th-Fr 09:00-17:00"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Vida Bella Salon and Spa", "address": {"@type": "PostalAddress", "streetAddress": "610 Nottingham Road", "addressLocality": "Syracuse", "addressRegion": "NY", "postalCode": "13224", "addressCountry": "US"}, "telephone": "(315) 251-2502", "openingHours": ["Mo 14:00-19:00", "Tu-We 11:00-19:00", "Th-Fr 09:00-17:00"]}</script>
 </head>
   <body>
     <header>
@@ -461,7 +461,7 @@
             <p>
               Whether it’s a precision cut, a color refresh, or a quiet spa moment in the middle of
               a busy week, you’ll be looked after like family. <strong>That’s the beautiful life</strong> —
-              and it’s been our way for .
+              and it’s been our way since 2006.
             </p>
             <ul class="welcome-points">
               <li><span class="tick">✿</span> Family hair care — women, men &amp; children</li>
@@ -495,7 +495,7 @@
               <table class="hours" id="hoursTable">
                 <caption>Opening Hours</caption>
                 <tbody>
-                  <tr data-day="1"><td>Monday</td><td>12:00 PM – 7:00 PM</td></tr>
+                  <tr data-day="1"><td>Monday</td><td>2:00 PM – 7:00 PM</td></tr>
                   <tr data-day="2"><td>Tuesday</td><td>11:00 AM – 7:00 PM</td></tr>
                   <tr data-day="3"><td>Wednesday</td><td>11:00 AM – 7:00 PM</td></tr>
                   <tr data-day="4"><td>Thursday</td><td>9:00 AM – 5:00 PM</td></tr>
@@ -546,7 +546,7 @@
           var today = HOURS[day];
           if (!today) {
             pill.classList.add("closed");
-            text.textContent = "Closed today (Sunday) — see you Monday at 12:00 PM";
+            text.textContent = "Closed today (Sunday) — see you Monday at 2:00 PM";
           } else {
             var hourNow = now.getHours() + now.getMinutes() / 60;
             if (hourNow >= today[0] && hourNow < today[1]) {
