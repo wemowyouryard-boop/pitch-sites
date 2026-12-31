@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Andres Auto Service — Auto Repair in Oklahoma City, OK</title>
-<meta name="description" content="Andres Auto Service is an auto repair shop at 1107 N MacArthur Blvd, Oklahoma City, OK 73127. Oil changes, brakes, diagnostics, A/C and more. Open Monday–Saturday 8 AM–6 PM. Call (405) 821-3549.">
+<meta name="description" content="Andres Auto Service is an auto repair shop at 1201 N Council Rd, Oklahoma City, OK 73127. Oil changes, brakes, diagnostics, A/C and more. Open Monday–Saturday 8 AM–6 PM. Call (405) 821-3549.">
 <style>
   :root{--cyan:#01C0F4;--cyan-dark:#0190bb;--charcoal:#58595B;--ink:#161617;--soft:#eef8fc;--line:#dde5e8;--gold:#f5a800}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -89,6 +89,16 @@
     .sticky-call .c1{background:var(--cyan);color:#06222b}
     .sticky-call .c2{background:var(--charcoal);color:#fff}
   }
+  /* hero photo + gallery */
+  .hero-photo{margin:34px auto 0;max-width:920px}
+  .hero-photo img{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 42px rgba(1,90,120,.20);cursor:zoom-in}
+  .gallery{padding:54px 0 6px}
+  .gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .gal-grid figure{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+  .gal-grid figure.wide{grid-column:1/-1}
+  .gal-grid img{width:100%;height:auto;border-radius:10px;cursor:zoom-in}
+  .gal-grid figcaption{padding:10px 6px 4px;font-size:.92rem;font-weight:600;color:var(--charcoal)}
+  @media (max-width:640px){.gal-grid{grid-template-columns:1fr}}
   /* lightbox */
   .lightbox{position:fixed;inset:0;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:20px}
   .lightbox.open{display:flex}
@@ -108,16 +118,18 @@
     </div>
     <div class="cta-row">
       <a class="btn btn-white" href="tel:+14058213549">Call (405) 821-3549</a>
-      <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1107+N+MacArthur+Blvd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Get Directions</a>
+      <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1201+N+Council+Rd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Get Directions</a>
     </div>
   </div>
 </div>
+
+<div class="wrap"><figure class="hero-photo" style="margin-top:26px"><img class="zoomable" src="assets/photo1.jpg" alt="Andres Auto Service storefront at 1201 N Council Rd, Oklahoma City — brick building with the shop sign and open service bays" title="Tap to enlarge"></figure></div>
 
 <main>
   <div class="wrap">
     <section class="about">
       <h2>Repairs by people who <span class="accent">know cars</span></h2>
-      <p>Andres Auto Service is an automotive repair shop on N MacArthur Blvd in Oklahoma City, providing general auto repair and mechanic services.</p>
+      <p>Andres Auto Service is an automotive repair shop on N Council Rd in Oklahoma City, providing general auto repair and mechanic services.</p>
       <p>The shop is open six days a week — Monday through Saturday, 8 in the morning to 6 in the evening. Call ahead or stop by.</p>
       <div class="rating-box">
         <span class="num">4.7</span>
@@ -127,8 +139,8 @@
 
     <aside class="visit">
       <h2>Visit <span class="accent">Us</span></h2>
-      <p class="addr">1107 N MacArthur Blvd<br>Oklahoma City, OK 73127</p>
-      <p style="margin-top:6px"><a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1107+N+MacArthur+Blvd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+      <p class="addr">1201 N Council Rd<br>Oklahoma City, OK 73127</p>
+      <p style="margin-top:6px"><a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1201+N+Council+Rd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Open in Google Maps →</a></p>
       <ul>
         <li><span>Monday – Friday</span><b>8 AM – 6 PM</b></li>
         <li><span>Saturday</span><b>8 AM – 6 PM</b></li>
@@ -169,11 +181,26 @@
   </div>
 </section>
 
+<section class="gallery" id="photos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The Shop</span>
+      <h2>Inside <span class="accent">the Shop</span></h2>
+      <p>Real photos from the shop floor at 1201 N Council Rd. Tap any photo to enlarge it.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="wide"><img class="zoomable" src="assets/photo1.jpg" alt="Andres Auto Service storefront at 1201 N Council Rd, Oklahoma City — brick building with the shop sign and open service bays" title="Tap to enlarge"><figcaption>The shop at 1201 N Council Rd — bays open and ready.</figcaption></figure>
+      <figure><img class="zoomable" src="assets/photo2.jpg" alt="Inside Andres Auto Service — a dark SUV with its hood open on the shop floor" title="Tap to enlarge"><figcaption>On the shop floor — hood up, work underway.</figcaption></figure>
+      <figure><img class="zoomable" src="assets/photo3.jpg" alt="Blue four-post lift inside one of the service bays at Andres Auto Service" title="Tap to enlarge"><figcaption>Four-post lift in one of our service bays.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <div>
       <h2>Need a repair? <span class="accent">Call the shop.</span></h2>
-      <p>Open Monday through Saturday, 8 AM to 6 PM — at 1107 N MacArthur Blvd in Oklahoma City.</p>
+      <p>Open Monday through Saturday, 8 AM to 6 PM — at 1201 N Council Rd in Oklahoma City.</p>
     </div>
     <a class="btn btn-cyan" href="tel:+14058213549">Call (405) 821-3549</a>
   </div>
@@ -182,14 +209,14 @@
 <footer>
   <div class="wrap">
     <p class="fname">Andres Auto Service</p>
-    <p>1107 N MacArthur Blvd, Oklahoma City, OK 73127 · <a href="tel:+14058213549">(405) 821-3549</a></p>
+    <p>1201 N Council Rd, Oklahoma City, OK 73127 · <a href="tel:+14058213549">(405) 821-3549</a></p>
     <p style="margin-top:6px">Website design option 3</p>
   </div>
 </footer>
 
 <div class="sticky-call">
   <a class="c1" href="tel:+14058213549">Call Now</a>
-  <a class="c2" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1107+N+MacArthur+Blvd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Directions</a>
+  <a class="c2" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1201+N+Council+Rd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Directions</a>
 </div>
 
 <div class="lightbox" id="lightbox"><img src="assets/logo.jpg" alt="Andres Auto Services logo, enlarged"></div>
