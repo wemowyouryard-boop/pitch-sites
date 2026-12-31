@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andres Auto Service — Auto Repair in Oklahoma City, OK</title>
+<meta name="description" content="Andres Auto Service is an auto repair shop at 1107 N MacArthur Blvd, Oklahoma City, OK 73127. Open Monday–Saturday 8 AM–6 PM. Call (405) 821-3549.">
+<style>
+  :root{--cyan:#01C0F4;--cyan-dark:#0190bb;--charcoal:#58595B;--ink:#161617;--soft:#eef8fc;--line:#dde5e8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  /* cyan band header */
+  .band-head{background:linear-gradient(135deg,var(--cyan) 0%,var(--cyan-dark) 100%);color:#fff}
+  .band-head .wrap{padding-top:34px;padding-bottom:34px;text-align:center}
+  .logo-shell{background:#fff;border-radius:16px;padding:16px 22px;max-width:460px;margin:0 auto;box-shadow:0 10px 28px rgba(0,40,60,.25)}
+  .logo-shell img{cursor:zoom-in;width:100%}
+  .band-head h1{margin-top:24px;font-size:clamp(1.7rem,4.8vw,2.6rem);font-weight:900;line-height:1.15}
+  .band-head p{margin-top:8px;font-size:1.05rem;opacity:.96}
+  .band-head .cta-row{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:999px;font-size:1rem}
+  .btn-white{background:#fff;color:#075a75}
+  .btn-white:hover{background:var(--ink);color:#fff}
+  .btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+  .btn-outline:hover{background:rgba(255,255,255,.16)}
+  /* main split */
+  main .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;padding-top:42px;padding-bottom:48px}
+  .about h2,.visit h2{font-size:1.35rem;margin-bottom:12px}
+  .about h2 .accent,.visit h2 .accent{color:var(--cyan-dark)}
+  .about p{color:#333;margin-bottom:14px;max-width:56ch}
+  .rating-box{display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:6px}
+  .rating-box .num{font-size:2rem;font-weight:900;color:var(--cyan-dark);line-height:1}
+  .stars{color:#f5a800;letter-spacing:2px}
+  .visit{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:24px 22px;align-self:start}
+  .visit .addr{font-size:1.05rem;font-weight:700}
+  .visit a.maps{color:var(--cyan-dark);font-weight:700;text-decoration:none}
+  .visit a.maps:hover{text-decoration:underline}
+  .visit ul{list-style:none;margin-top:14px}
+  .visit li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);color:#333}
+  .visit li:last-child{border-bottom:none}
+  .visit li b{white-space:nowrap}
+  .visit .phone{margin-top:16px;font-size:1.25rem;font-weight:900}
+  .visit .phone a{color:var(--ink);text-decoration:none}
+  .visit .phone a:hover{color:var(--cyan-dark)}
+  /* footer */
+  footer{background:var(--charcoal);color:#eee;padding:28px 0 92px;text-align:center;font-size:.92rem}
+  footer .fname{color:#fff;font-weight:800;font-size:1rem}
+  footer a{color:var(--cyan)}
+  /* sticky mobile call bar */
+  .sticky-call{display:none}
+  @media (max-width:760px){
+    main .wrap{grid-template-columns:1fr}
+    .sticky-call{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px;z-index:40}
+    .sticky-call a{flex:1;text-align:center;padding:13px 0;border-radius:10px;font-weight:800;text-decoration:none}
+    .sticky-call .c1{background:var(--cyan);color:#06222b}
+    .sticky-call .c2{background:var(--charcoal);color:#fff}
+  }
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:96vw;max-height:92vh;background:#fff;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="band-head">
+  <div class="wrap">
+    <div class="logo-shell"><img id="logoImg" src="assets/logo.jpg" alt="Andres Auto Services logo" title="Tap to enlarge"></div>
+    <h1>Andres Auto Service</h1>
+    <p>Auto repair shop &amp; mechanic · Oklahoma City, OK</p>
+    <div class="cta-row">
+      <a class="btn btn-white" href="tel:+14058213549">Call (405) 821-3549</a>
+      <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1107+N+MacArthur+Blvd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="about">
+      <h2>Repairs by people who <span class="accent">know cars</span></h2>
+      <p>Andres Auto Service is an automotive repair shop on N MacArthur Blvd in Oklahoma City, providing general auto repair and mechanic services.</p>
+      <p>The shop is open six days a week — Monday through Saturday, 8 in the morning to 6 in the evening. Call ahead or stop by.</p>
+      <div class="rating-box">
+        <span class="num">4.7</span>
+        <span><span class="stars">★★★★★</span><br><strong>26 reviews</strong> on Google</span>
+      </div>
+    </section>
+
+    <aside class="visit">
+      <h2>Visit <span class="accent">Us</span></h2>
+      <p class="addr">1107 N MacArthur Blvd<br>Oklahoma City, OK 73127</p>
+      <p style="margin-top:6px"><a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1107+N+MacArthur+Blvd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+      <ul>
+        <li><span>Monday – Friday</span><b>8 AM – 6 PM</b></li>
+        <li><span>Saturday</span><b>8 AM – 6 PM</b></li>
+        <li><span>Sunday</span><b>Closed</b></li>
+      </ul>
+      <p class="phone"><a href="tel:+14058213549">(405) 821-3549</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fname">Andres Auto Service</p>
+    <p>1107 N MacArthur Blvd, Oklahoma City, OK 73127 · <a href="tel:+14058213549">(405) 821-3549</a></p>
+    <p style="margin-top:6px">Website design option 3</p>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a class="c1" href="tel:+14058213549">Call Now</a>
+  <a class="c2" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1107+N+MacArthur+Blvd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Directions</a>
+</div>
+
+<div class="lightbox" id="lightbox"><img src="assets/logo.jpg" alt="Andres Auto Services logo, enlarged"></div>
+<script>
+  var lb=document.getElementById('lightbox');
+  document.getElementById('logoImg').addEventListener('click',function(){lb.classList.add('open')});
+  lb.addEventListener('click',function(){lb.classList.remove('open')});
+</script>
+</body>
+</html>
