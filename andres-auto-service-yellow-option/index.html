@@ -21,8 +21,24 @@
   header a.tel:hover{background:var(--cyan);color:#06222b}
   /* hero */
   .hero{padding:54px 0 46px;background:radial-gradient(900px 420px at 85% -60px,rgba(1,192,244,.28),transparent 60%),var(--ink)}
-  .logo-card{background:#fff;border-radius:18px;padding:22px 26px;max-width:520px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-  .logo-card img{cursor:zoom-in;width:100%}
+  .shop-top{margin:0 auto;max-width:920px}
+  .shop-top img{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 42px rgba(0,0,0,.5);cursor:zoom-in}
+  /* reviews */
+  .reviews{padding:54px 0 6px}
+  .rev-summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .rev-score{font-size:3rem;font-weight:900;line-height:1}
+  .rev-summary .stars{font-size:1.5rem}
+  .rev-summary p{color:var(--muted);font-size:.98rem}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .rev{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .rev p{font-size:.98rem;line-height:1.55}
+  .rev .who{margin-top:14px;color:var(--muted);font-size:.88rem;font-weight:700}
+  .rev .who b{color:#fff}
+  .rev-note{color:var(--muted);font-size:.95rem;margin-top:22px}
+  .rev-note a{color:var(--cyan);font-weight:700;text-decoration:none}
+  .rev-note a:hover{text-decoration:underline}
+  @media (max-width:900px){.rev-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.rev-grid{grid-template-columns:1fr}}
   .hero h1{margin-top:30px;font-size:clamp(2rem,5.6vw,3.3rem);font-weight:900;line-height:1.12;letter-spacing:-.015em}
   .hero h1 .accent{color:var(--cyan)}
   .hero p.sub{margin-top:14px;max-width:600px;color:var(--muted);font-size:1.08rem}
@@ -116,7 +132,7 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="logo-card"><img id="logoImg" src="assets/logo.jpg" alt="Andres Auto Services logo" title="Tap to enlarge"></div>
+    <figure class="shop-top"><img class="zoomable" src="assets/photo1.jpg" alt="Andres Auto Service storefront at 1201 N Council Rd, Oklahoma City — brick building with the shop sign and open service bays" title="Tap to enlarge"></figure>
     <h1>Auto repair, done <span class="accent">right.</span></h1>
     <p class="sub">Andres Auto Service is an automotive repair shop and mechanic at 1201 N Council Rd in Oklahoma City — open Monday through Saturday, 8 to 6.</p>
     <div class="chips">
@@ -128,7 +144,6 @@
       <a class="btn btn-primary" href="tel:+14058213549">Call (405) 821-3549</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1201+N+Council+Rd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Get Directions</a>
     </div>
-    <figure class="hero-photo"><img class="zoomable" src="assets/photo1.jpg" alt="Andres Auto Service storefront at 1201 N Council Rd, Oklahoma City — brick building with the shop sign and open service bays" title="Tap to enlarge"></figure>
   </div>
 </section>
 
@@ -174,6 +189,31 @@
       <figure><img class="zoomable" src="assets/photo2.jpg" alt="Inside Andres Auto Service — a dark SUV with its hood open on the shop floor" title="Tap to enlarge"><figcaption>On the shop floor — hood up, work underway.</figcaption></figure>
       <figure><img class="zoomable" src="assets/photo3.jpg" alt="Blue four-post lift inside one of the service bays at Andres Auto Service" title="Tap to enlarge"><figcaption>Four-post lift in one of our service bays.</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Google Reviews</span>
+      <h2>What Customers <span class="accent">Say</span></h2>
+    </div>
+    <div class="rev-summary">
+      <span class="rev-score">4.7</span>
+      <div>
+        <span class="stars">★★★★★</span>
+        <p>Average rating from 26 reviews on Google</p>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev"><p>“Great service, attached photos of before and after. Very reasonable price compared to other garages and quick turn around time.”</p><p class="who"><b>Katie</b> · Google review</p></div>
+      <div class="rev"><p>“Excellent experience. The initial contact was very friendly, followed by a quick repair and prompt pickup. They explained what had been repaired or replaced, and the price was very reasonable. I highly recommend them.”</p><p class="who"><b>Google review</b></p></div>
+      <div class="rev"><p>“Excellent service and very fair!”</p><p class="who"><b>Google review</b></p></div>
+      <div class="rev"><p>“I was having heating issues with my car and a relative of mine told me to take my car to ANDRES and he'll fix it. So I took their advice and now my car is running better than it has in a long time the mechanics are very knowledgeable and did a excellent job and you can trust them to do the same on your car”</p><p class="who"><b>Google review</b></p></div>
+      <div class="rev"><p>“El servicio fue muy bueno el señor me explicó todo perfectamente de lo que checaria a mi auto, él estuvo en comunicación conmigo todo el tiempo, ademas entregó mi auto muy rápido.”</p><p class="who"><b>Google review</b></p></div>
+      <div class="rev"><p>“Dan un servicio profesional de calidad. Muchas gracias por su trabajo me salvo el viaje el dia 12/23/25”</p><p class="who"><b>Google review</b></p></div>
+    </div>
+    <p class="rev-note">Read all 26 reviews on <a href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1201+N+Council+Rd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Google →</a></p>
   </div>
 </section>
 
@@ -226,11 +266,11 @@
   <a class="c2" href="https://www.google.com/maps/search/?api=1&amp;query=Andres+auto+service+1201+N+Council+Rd+Oklahoma+City+OK+73127" target="_blank" rel="noopener">Directions</a>
 </div>
 
-<div class="lightbox" id="lightbox"><img src="assets/logo.jpg" alt="Andres Auto Services logo, enlarged"></div>
+<div class="lightbox" id="lightbox"><img src="assets/photo1.jpg" alt="Andres Auto Service storefront, enlarged"></div>
 <script>
   var lb=document.getElementById('lightbox');
   var lbImg=lb.querySelector('img');
-  document.querySelectorAll('img.zoomable,#logoImg').forEach(function(im){
+  document.querySelectorAll('img.zoomable').forEach(function(im){
     im.addEventListener('click',function(){lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add('open')});
   });
   lb.addEventListener('click',function(){lb.classList.remove('open')});
